@@ -461,15 +461,26 @@ export const products: Product[] = [
   { name: 'HKS Paneli', tag: 'Hal Kayıt Sistemi', text: 'HKS satış, alış ve sevk bildirimleri tek panelden; künye bazlı stok, toplu Excel.', image: 'hks.jpg' },
 ]
 
-export const projects = [
-  { name: 'MC Raft Antalya', type: 'Rafting firması · 3 dil, aktivite paketleri', url: 'https://mcraftantalya.com/', image: 'mcraft.jpg', live: true },
-  { name: 'Rich Garage', type: 'Araç bakım & detailing · 3D tur, simülatör', url: 'https://richgarage.com.tr/', image: 'richgarage.jpg', live: true },
-  { name: 'Luxury Garage', type: 'PPF & cam filmi · PPF simülatörü, teklif formu', url: 'https://luxurycarantalya.com.tr/', image: 'luxurygarage.jpg', live: true },
-  { name: 'KTL Lojistik', type: 'Lojistik firması · teklif formu, yönetim paneli', url: 'https://comodo-teknoloji-ve-ticaret.github.io/KTL-Lojistik/', image: 'ktl.jpg', live: true },
-  { name: 'Diş Kliniği', type: 'Klinik tasarım örneği · online randevu', url: 'https://comodo-teknoloji-ve-ticaret.github.io/dental/', image: 'dental.jpg', live: false },
-  { name: 'Lüks Emlak', type: 'Emlak tasarım örneği · filtre, favori, hesaplayıcı', url: 'https://comodo-teknoloji-ve-ticaret.github.io/EMLAK/', image: 'emlak.jpg', live: false },
-  { name: 'Diyetisyen Kliniği', type: 'Sağlık tasarım örneği · randevu, hesaplayıcı', url: 'https://comodo-teknoloji-ve-ticaret.github.io/diyetisyen/', image: 'diyetisyen.jpg', live: false },
-  { name: 'Radyoloji Merkezi', type: 'Görüntü yönetim sistemi · yazılım', url: 'https://comodo-teknoloji-ticaret-ltd-sti.github.io/radiology/', image: 'radyoloji.jpg', live: false },
+export interface Project {
+  name: string
+  type: string
+  url: string
+  image: string
+  live: boolean // "Yayında" rozeti
+  group: 'live' | 'sample' // Projeler sayfasındaki bölüm
+}
+
+export const projects: Project[] = [
+  // Yayındaki web siteleri
+  { name: 'MC Raft Antalya', type: 'Rafting firması · 3 dil, aktivite paketleri', url: 'https://mcraftantalya.com/', image: 'mcraft.jpg', live: true, group: 'live' },
+  { name: 'Rich Garage', type: 'Araç bakım & detailing · 3D tur, simülatör', url: 'https://richgarage.com.tr/', image: 'richgarage.jpg', live: true, group: 'live' },
+  { name: 'Luxury Garage', type: 'PPF & cam filmi · PPF simülatörü, teklif formu', url: 'https://luxurycarantalya.com.tr/', image: 'luxurygarage.jpg', live: true, group: 'live' },
+  { name: 'KTL Lojistik', type: 'Lojistik firması · teklif formu, yönetim paneli', url: 'https://ktllojistik.com/', image: 'ktl.jpg', live: true, group: 'live' },
+  // Sektörel tasarım ve yazılım örnekleri
+  { name: 'Diş Kliniği', type: 'Klinik tasarım örneği · online randevu', url: 'https://comodo-teknoloji-ve-ticaret.github.io/dental/', image: 'dental.jpg', live: false, group: 'sample' },
+  { name: 'KTL Lojistik', type: 'Lojistik sektörü · kurumsal site + yönetim paneli', url: 'https://ktllojistik.com/', image: 'ktl.jpg', live: true, group: 'sample' },
+  { name: 'Diyetisyen Kliniği', type: 'Sağlık tasarım örneği · randevu, hesaplayıcı', url: 'https://comodo-teknoloji-ve-ticaret.github.io/diyetisyen/', image: 'diyetisyen.jpg', live: false, group: 'sample' },
+  { name: 'MC Raft Antalya', type: 'Turizm & aktivite sektörü · çok dilli site', url: 'https://mcraftantalya.com/', image: 'mcraft.jpg', live: true, group: 'sample' },
 ]
 
 export const brands = ['Cisco', 'Aruba', 'Ruijie', 'TP-Link Omada', 'MikroTik', 'FortiGate', 'Sophos', 'Hikvision', 'Dahua', 'Hanwha']

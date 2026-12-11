@@ -122,7 +122,7 @@ export function Home() {
             <Link to="/projeler" className="link-arrow">Tüm projeler <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="project-grid">
-            {projects.filter((p) => p.live).map((p) => <ProjectCard key={p.name} p={p} />)}
+            {projects.filter((p) => p.group === 'live').map((p) => <ProjectCard key={p.name} p={p} />)}
           </div>
           <div className="brands" aria-label="Çalıştığımız markalar">
             {brands.map((b) => <span key={b}>{b}</span>)}
@@ -263,7 +263,7 @@ export function ServiceDetail() {
               <h2 className="h2">Yaptığımız web siteleri</h2>
               <Link to="/projeler" className="link-arrow">Tüm projeler <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
-            <div className="project-grid">{projects.filter((p) => p.live).map((p) => <ProjectCard key={p.name} p={p} />)}</div>
+            <div className="project-grid">{projects.filter((p) => p.group === 'live').map((p) => <ProjectCard key={p.name} p={p} />)}</div>
           </div>
         </section>
       )}
@@ -330,12 +330,12 @@ export function Projects() {
         <div className="container">
           <h2 className="h2">Yayındaki web siteleri</h2>
           <div className="project-grid">
-            {projects.filter((p) => p.live).map((p) => <ProjectCard key={p.name} p={p} />)}
+            {projects.filter((p) => p.group === 'live').map((p) => <ProjectCard key={p.name} p={p} />)}
           </div>
           <h2 className="h2 mt-xl">Sektörel tasarım ve yazılım örnekleri</h2>
-          <p className="muted">Klinik, emlak, sağlık gibi sektörler için hazırladığımız, canlı olarak inceleyebileceğiniz örnek çalışmalar.</p>
+          <p className="muted">Sağlık, lojistik ve turizm gibi farklı sektörler için yaptığımız, canlı olarak inceleyebileceğiniz çalışmalar.</p>
           <div className="project-grid">
-            {projects.filter((p) => !p.live).map((p) => <ProjectCard key={p.name} p={p} />)}
+            {projects.filter((p) => p.group === 'sample').map((p) => <ProjectCard key={p.name} p={p} />)}
           </div>
         </div>
       </section>

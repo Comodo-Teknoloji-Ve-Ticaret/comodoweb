@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   MonitorSmartphone, LayoutDashboard, Wrench, Lightbulb, ScanEye, ShieldHalf, ExternalLink, Phone, MessageCircle, Menu, X, ArrowRight, MapPin, Mail, Clock, ChevronRight, Plus,
 } from 'lucide-react'
-import { company, services, waLink, projects, type IconName, type Product } from '../data/site'
+import { company, services, waLink, type IconName, type Product, type Project } from '../data/site'
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`
 
@@ -192,7 +192,7 @@ export function ServiceCard({ s }: { s: (typeof services)[number] }) {
   )
 }
 
-export function ProjectCard({ p, as: H = 'h3' }: { p: (typeof projects)[number]; as?: 'h2' | 'h3' }) {
+export function ProjectCard({ p, as: H = 'h3' }: { p: Project; as?: 'h2' | 'h3' }) {
   return (
     <a href={p.url} target="_blank" rel="noopener" className="project-card reveal">
       <img className="project-shot" src={asset(`img/projeler/${p.image}`)} alt={`${p.name} web sitesi ekran görüntüsü`} width="1200" height="750" loading="lazy" />
