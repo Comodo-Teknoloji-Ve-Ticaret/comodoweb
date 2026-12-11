@@ -1,0 +1,468 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import {
+  ArrowRight, Check, ShieldCheck, FileText, Clock4, KeyRound, Phone, Mail, MapPin, Clock, ExternalLink, Star, Users, Zap,
+} from 'lucide-react'
+import {
+  company, services, products, projects, brands, process, homeFaqs, stats, waLink,
+} from '../data/site'
+import { asset, Breadcrumb, CtaBand, Faq, ServiceCard, ServiceIcon, WhatsAppIcon } from '../components/ui'
+
+/* ───────────── Ana sayfa ───────────── */
+export function Home() {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-bg" aria-hidden="true" />
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="dot" />Antalya · Yazılım & Teknoloji</p>
+            <h1>İşletmenizin teknolojisi, <span className="hl">tek ekipten.</span></h1>
+            <p className="lead">
+              Web sitesinden ERP’ye, BT desteğinden güvenlik kamerasına. Ne lazımsa söyleyin; keşfi, kurulumu ve sonrasını biz üstlenelim.
+            </p>
+            <div className="hero-actions">
+              <Link to="/iletisim" className="btn btn-accent btn-lg">Ücretsiz Keşif İste <ArrowRight size={20} aria-hidden="true" /></Link>
+              <a href={waLink()} className="btn btn-ghost btn-lg" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp’tan Yaz</a>
+            </div>
+            <ul className="hero-points">
+              <li><Check size={18} aria-hidden="true" />24 saatte yazılı teklif</li>
+              <li><Check size={18} aria-hidden="true" />Antalya’da yerinde destek</li>
+              <li><Check size={18} aria-hidden="true" />Şifreler ve dokümanlar sizde</li>
+            </ul>
+          </div>
+          <div className="hero-visual">
+            <img src={asset('img/hero.jpg')} alt="Comodo Teknoloji ekibi bir müşteri projesi üzerinde çalışıyor" width="1400" height="933" fetchPriority="high" />
+            <div className="glass-card glass-a">
+              <ShieldCheck size={22} aria-hidden="true" />
+              <div><strong>7/24</strong><span>izleme ve destek</span></div>
+            </div>
+            <div className="glass-card glass-b">
+              <Star size={22} aria-hidden="true" />
+              <div><strong>200+</strong><span>tamamlanan proje</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Hızlı erişim: kullanıcı ilk ekranda ne yaptığımızı görüp doğrudan ilgili hizmete gider */}
+      <section className="quick" aria-labelledby="quick-title">
+        <div className="container">
+          <div className="quick-head">
+            <h2 id="quick-title">Size nasıl yardımcı olabiliriz?</h2>
+            <Link to="/hizmetler" className="link-arrow">Tüm hizmetler <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className="service-grid">
+            {services.map((s) => <ServiceCard key={s.slug} s={s} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="stats-band" aria-label="Rakamlarla Comodo">
+        <div className="container stats-grid">
+          {stats.map((s) => (
+            <div key={s.label} className="stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container split">
+          <div className="split-media reveal">
+            <img src={asset('img/ekip.jpg')} alt="Yazılım ve saha ekibi" width="1400" height="933" loading="lazy" />
+          </div>
+          <div>
+            <p className="eyebrow">Neden Comodo?</p>
+            <h2 className="h2">Beş firmayla değil, <br />tek muhatapla çalışın.</h2>
+            <p className="muted">Web sitesi için bir firma, kamera için bir başkası, bilgisayar arızası için bir üçüncüsü… Bunların hepsini tek ekipte topladık. Sizin işiniz sadece ne istediğinizi söylemek.</p>
+            <ul className="values">
+              <li><Users size={22} aria-hidden="true" /><div><strong>Tek muhatap</strong><span>Tüm teknoloji işleriniz için tek telefon numarası.</span></div></li>
+              <li><FileText size={22} aria-hidden="true" /><div><strong>Yazılı teslim</strong><span>Kalem kalem teklif, test raporu, ağ şeması.</span></div></li>
+              <li><Clock4 size={22} aria-hidden="true" /><div><strong>İşinizi durdurmayız</strong><span>Kurulumlar planlı, kesintisiz ve geri dönüş planlı.</span></div></li>
+              <li><KeyRound size={22} aria-hidden="true" /><div><strong>Bağımsızlık</strong><span>Tüm şifreler ve dokümanlar sizde kalır.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-muted">
+        <div className="container">
+          <div className="section-head center">
+            <p className="eyebrow">Nasıl çalışıyoruz?</p>
+            <h2 className="h2">Dört adımda, sürpriz yok.</h2>
+          </div>
+          <ol className="steps">
+            {process.map((p, i) => (
+              <li key={p.title} className="reveal"><span className="step-no">{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section-dark">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow-light">Kendi yazılımlarımız</p>
+            <h2 className="h2">Sahada test edilmiş, hazır ürünler.</h2>
+          </div>
+          <div className="product-grid">
+            {products.map((p) => (
+              <article key={p.name} className="product-card reveal">
+                <span className="tag">{p.tag}</span>
+                <h3>{p.name}</h3>
+                <p>{p.text}</p>
+              </article>
+            ))}
+          </div>
+          <Link to="/urunler" className="link-arrow link-light">Ürünleri incele <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head row">
+            <div>
+              <p className="eyebrow">Projeler</p>
+              <h2 className="h2">Yayındaki işlerimizden.</h2>
+            </div>
+            <Link to="/projeler" className="link-arrow">Tüm projeler <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className="project-grid">
+            {projects.filter((p) => p.live).map((p) => (
+              <a key={p.name} href={p.url} target="_blank" rel="noopener" className="project-card reveal">
+                <span className="live"><span className="dot" />Yayında</span>
+                <h3>{p.name}</h3>
+                <p>{p.type}</p>
+                <span className="project-url">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <ExternalLink size={14} aria-hidden="true" /></span>
+              </a>
+            ))}
+          </div>
+          <div className="brands" aria-label="Çalıştığımız markalar">
+            {brands.map((b) => <span key={b}>{b}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-muted">
+        <div className="container narrow">
+          <div className="section-head center">
+            <p className="eyebrow">Sık sorulanlar</p>
+            <h2 className="h2">Kısa sorular, net cevaplar.</h2>
+          </div>
+          <Faq items={homeFaqs} />
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  )
+}
+
+/* ───────────── Hizmetler listesi ───────────── */
+export function ServicesIndex() {
+  return (
+    <>
+      <PageHero title="Hizmetlerimiz" text="Bir yazılım firmasıyız; ama işletmenizin ihtiyacı olan tüm teknolojiyi de kuruyoruz. Size uyan başlığı seçin." crumbs={[['Hizmetler']]} />
+      <section className="section">
+        <div className="container service-list">
+          {services.map((s) => (
+            <Link key={s.slug} to={`/hizmetler/${s.slug}`} className="service-row reveal">
+              <img src={asset(`img/${s.image}`)} alt="" width="1400" height="933" loading="lazy" />
+              <div>
+                <span className="service-icon"><ServiceIcon name={s.icon} /></span>
+                <h2>{s.title}</h2>
+                <p>{s.short}</p>
+                <ul>{s.includes.slice(0, 4).map((i) => <li key={i.title}><Check size={16} aria-hidden="true" />{i.title}</li>)}</ul>
+                <span className="service-more">Detaylar <ArrowRight size={16} aria-hidden="true" /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <CtaBand title="Hangisi lazım, emin değil misiniz?" text="Sorununuzu anlatın, doğru çözümü birlikte bulalım. İlk görüşme ücretsiz." />
+    </>
+  )
+}
+
+/* ───────────── Hizmet detay ───────────── */
+export function ServiceDetail() {
+  const { slug } = useParams()
+  const s = services.find((x) => x.slug === slug)
+  if (!s) return <NotFound />
+  const others = services.filter((x) => x.slug !== s.slug)
+  return (
+    <>
+      <section className="service-hero">
+        <div className="container service-hero-grid">
+          <div>
+            <Breadcrumb items={[['Hizmetler', '/hizmetler'], [s.title]]} />
+            <span className="service-icon lg"><ServiceIcon name={s.icon} size={30} /></span>
+            <h1>{s.title}</h1>
+            <p className="lead">{s.short}</p>
+            <div className="hero-actions">
+              <Link to={`/iletisim?hizmet=${s.slug}`} className="btn btn-accent btn-lg">Teklif Al <ArrowRight size={20} aria-hidden="true" /></Link>
+              <a href={company.phoneHref} className="btn btn-ghost btn-lg"><Phone size={20} aria-hidden="true" /> {company.phone}</a>
+            </div>
+          </div>
+          <img className="service-hero-img" src={asset(`img/${s.image}`)} alt={s.title} width="1400" height="933" fetchPriority="high" />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container narrow">
+          {/* GEO: yapay zekâ asistanlarının doğrudan alıntılayabileceği kısa, olgusal özet */}
+          <aside className="answer-box" aria-label="Kısaca">
+            <p className="answer-label"><Zap size={16} aria-hidden="true" /> Kısaca</p>
+            <p>{s.answer}</p>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section pt-0">
+        <div className="container">
+          <h2 className="h2">Neler yapıyoruz?</h2>
+          <div className="include-grid">
+            {s.includes.map((i) => (
+              <div key={i.title} className="include reveal"><Check size={20} aria-hidden="true" /><div><h3>{i.title}</h3><p>{i.text}</p></div></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-muted">
+        <div className="container two-col">
+          <div>
+            <h2 className="h2">Kimler için?</h2>
+            <ul className="who">{s.forWho.map((w) => <li key={w}><Check size={18} aria-hidden="true" />{w}</li>)}</ul>
+          </div>
+          <div>
+            <h2 className="h2">Süreç</h2>
+            <ol className="mini-steps">{s.steps.map((st, i) => <li key={st}><span>{i + 1}</span>{st}</li>)}</ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container narrow">
+          <h2 className="h2">Sık sorulan sorular</h2>
+          <Faq items={s.faqs} />
+        </div>
+      </section>
+
+      <section className="section pt-0">
+        <div className="container">
+          <h2 className="h3-title">Diğer hizmetler</h2>
+          <div className="other-services">
+            {others.map((o) => (
+              <Link key={o.slug} to={`/hizmetler/${o.slug}`}><ServiceIcon name={o.icon} size={20} />{o.title}<ArrowRight size={16} aria-hidden="true" /></Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  )
+}
+
+/* ───────────── Ürünler ───────────── */
+export function Products() {
+  return (
+    <>
+      <PageHero title="Yazılım ürünlerimiz" text="Kendi geliştirdiğimiz, sahada kullanılan hazır yazılımlar. İşletmenize uyarlayıp hızlıca devreye alıyoruz." crumbs={[['Ürünler']]} />
+      <section className="section">
+        <div className="container product-grid light">
+          {products.map((p) => (
+            <article key={p.name} className="product-card reveal">
+              <span className="tag">{p.tag}</span>
+              <h2>{p.name}</h2>
+              <p>{p.text}</p>
+              <a href={waLink(`Merhaba, ${p.name} için demo talep ediyorum.`)} target="_blank" rel="noopener" className="link-arrow">Demo iste <ArrowRight size={16} aria-hidden="true" /></a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <CtaBand title="Hazır ürün yetmiyor mu?" text="İşinize özel yazılımı birlikte tasarlayalım." />
+    </>
+  )
+}
+
+/* ───────────── Projeler ───────────── */
+export function Projects() {
+  return (
+    <>
+      <PageHero title="Projelerimiz" text="Yayındaki müşteri sitelerimiz ve sektörlere göre hazırladığımız tasarım örnekleri." crumbs={[['Projeler']]} />
+      <section className="section">
+        <div className="container project-grid">
+          {projects.map((p) => {
+            const inner = (
+              <>
+                <span className={p.live ? 'live' : 'live sample'}><span className="dot" />{p.live ? 'Yayında' : 'Örnek'}</span>
+                <h2>{p.name}</h2>
+                <p>{p.type}</p>
+                {p.url && <span className="project-url">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <ExternalLink size={14} aria-hidden="true" /></span>}
+              </>
+            )
+            return p.url ? (
+              <a key={p.name} href={p.url} target="_blank" rel="noopener" className="project-card reveal">{inner}</a>
+            ) : (
+              <div key={p.name} className="project-card reveal">{inner}</div>
+            )
+          })}
+        </div>
+      </section>
+      <section className="section section-muted">
+        <div className="container">
+          <h2 className="h2">Yazılım projeleri</h2>
+          <div className="chips">
+            {[...products.map((p) => p.name), 'Uzaktan Elektrik Sayacı Okuma', 'Enerji ve Karbon Ayak İzi', 'Müşteri Anket Sistemi'].map((n) => <span key={n}>{n}</span>)}
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  )
+}
+
+/* ───────────── Hakkımızda ───────────── */
+export function About() {
+  return (
+    <>
+      <PageHero title="Hakkımızda" text="Antalya merkezli bir yazılım ve teknoloji firmasıyız. Adımızı dünyanın en dikkatli bekçisi Komodo ejderinden aldık." crumbs={[['Hakkımızda']]} />
+      <section className="section">
+        <div className="container split">
+          <div>
+            <h2 className="h2">Yazılım ekibi, saha ekibi, tek çatı.</h2>
+            <p className="muted">Comodo Teknoloji; yazılım geliştirme, web ve dijital büyüme ekipleriyle, saha kurulum, ağ ve güvenlik mühendisliği ekiplerini bir araya getirir. Otel, fabrika, klinik, mağaza, site — hangi ölçekte olursa olsun işletmenin teknolojisini uçtan uca kurar ve 7/24 destekleriz.</p>
+            <p className="muted">Yaptığımız her işi yazılı teslim ederiz: test raporları, ağ şemaları, şifreler ve kullanım eğitimi. Böylece hiçbir zaman bize bağımlı kalmazsınız.</p>
+            <div className="stats-inline">
+              {stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
+            </div>
+          </div>
+          <div className="split-media reveal">
+            <img src={asset('img/sunucu.jpg')} alt="Sunucu ve network altyapısı" width="1400" height="933" loading="lazy" />
+          </div>
+        </div>
+      </section>
+      <section className="section section-muted">
+        <div className="container">
+          <h2 className="h2">Hizmet bölgelerimiz</h2>
+          <p className="muted">Yerinde hizmet verdiğimiz Antalya ilçeleri. Yazılım ve web projelerinde Türkiye geneline uzaktan çalışıyoruz.</p>
+          <div className="chips">{company.districts.map((d) => <span key={d}><MapPin size={14} aria-hidden="true" />{d}</span>)}</div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  )
+}
+
+/* ───────────── İletişim ───────────── */
+export function Contact() {
+  const [picked, setPicked] = useState<string[]>([])
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  useEffect(() => {
+    const h = new URLSearchParams(window.location.search).get('hizmet')
+    if (h && services.some((s) => s.slug === h)) setPicked([h])
+  }, [])
+
+  const toggle = (slug: string) => setPicked((p) => (p.includes(slug) ? p.filter((x) => x !== slug) : [...p, slug]))
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const name = String(f.get('name') ?? '').trim()
+    const phone = String(f.get('phone') ?? '').trim()
+    const err: Record<string, string> = {}
+    if (!name) err.name = 'Adınızı yazın.'
+    if (phone.replace(/\D/g, '').length < 10) err.phone = 'Geçerli bir telefon numarası yazın.'
+    setErrors(err)
+    if (Object.keys(err).length) return
+    // Backend yokken talep WhatsApp mesajı olarak iletilir; ileride API'ye gönderilecek.
+    const lines = [
+      'Merhaba, web sitenizden ulaşıyorum.',
+      `Ad: ${name}`,
+      `Telefon: ${phone}`,
+      f.get('company') ? `İşletme: ${f.get('company')}` : '',
+      picked.length ? `İlgilendiğim hizmetler: ${picked.map((p) => services.find((s) => s.slug === p)?.title).join(', ')}` : '',
+      f.get('message') ? `Not: ${f.get('message')}` : '',
+    ].filter(Boolean)
+    window.open(waLink(lines.join('\n')), '_blank', 'noopener')
+  }
+
+  return (
+    <>
+      <PageHero title="Ücretsiz keşif & teklif" text="Formu doldurun ya da doğrudan arayın. 24 saat içinde dönüş yapıyoruz." crumbs={[['İletişim']]} />
+      <section className="section">
+        <div className="container contact-grid">
+          <form className="form-card" onSubmit={submit} noValidate>
+            <fieldset>
+              <legend>Hangi konuda yardım istiyorsunuz?</legend>
+              <div className="pick-grid">
+                {services.map((s) => (
+                  <label key={s.slug} className={`pick${picked.includes(s.slug) ? ' on' : ''}`}>
+                    <input type="checkbox" checked={picked.includes(s.slug)} onChange={() => toggle(s.slug)} />
+                    <ServiceIcon name={s.icon} size={20} />{s.title}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="field-row">
+              <Field id="name" label="Ad Soyad" required autoComplete="name" error={errors.name} />
+              <Field id="phone" label="Telefon" type="tel" required autoComplete="tel" error={errors.phone} hint="Size bu numaradan döneceğiz." />
+            </div>
+            <Field id="company" label="İşletme adı (isteğe bağlı)" autoComplete="organization" />
+            <div className="field">
+              <label htmlFor="message">Kısaca ihtiyacınız (isteğe bağlı)</label>
+              <textarea id="message" name="message" rows={4} placeholder="Örn. 3 katlı otelimizde Wi-Fi kopuyor, 40 kamera eklemek istiyoruz…" />
+            </div>
+            <button type="submit" className="btn btn-accent btn-lg btn-block">Talebi WhatsApp ile Gönder <ArrowRight size={20} aria-hidden="true" /></button>
+            <p className="form-note"><ShieldCheck size={16} aria-hidden="true" /> Bilgileriniz KVKK kapsamında korunur.</p>
+          </form>
+          <aside className="contact-side">
+            <a className="contact-item" href={company.phoneHref}><Phone size={22} aria-hidden="true" /><div><span>Telefon</span><strong>{company.phone}</strong></div></a>
+            <a className="contact-item" href={waLink()} target="_blank" rel="noopener"><WhatsAppIcon size={22} /><div><span>WhatsApp</span><strong>Hemen yazın</strong></div></a>
+            <a className="contact-item" href={`mailto:${company.email}`}><Mail size={22} aria-hidden="true" /><div><span>E-posta</span><strong>{company.email}</strong></div></a>
+            <a className="contact-item" href={company.mapsUrl} target="_blank" rel="noopener"><MapPin size={22} aria-hidden="true" /><div><span>Adres</span><strong>{company.address}</strong></div></a>
+            <div className="contact-item"><Clock size={22} aria-hidden="true" /><div><span>Çalışma saatleri</span><strong>{company.hours}</strong></div></div>
+          </aside>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function Field({ id, label, type = 'text', required, autoComplete, error, hint }: {
+  id: string; label: string; type?: string; required?: boolean; autoComplete?: string; error?: string; hint?: string
+}) {
+  return (
+    <div className={`field${error ? ' has-error' : ''}`}>
+      <label htmlFor={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+      <input id={id} name={id} type={type} required={required} autoComplete={autoComplete}
+        aria-invalid={!!error} aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined} />
+      {error ? <p className="field-error" id={`${id}-err`} role="alert">{error}</p> : hint && <p className="field-hint" id={`${id}-hint`}>{hint}</p>}
+    </div>
+  )
+}
+
+function PageHero({ title, text, crumbs }: { title: string; text: string; crumbs: [string, string?][] }) {
+  return (
+    <section className="page-hero">
+      <div className="container">
+        <Breadcrumb items={crumbs} />
+        <h1>{title}</h1>
+        <p className="lead">{text}</p>
+      </div>
+    </section>
+  )
+}
+
+export function NotFound() {
+  return (
+    <section className="page-hero">
+      <div className="container">
+        <h1>Sayfa bulunamadı</h1>
+        <p className="lead">Aradığınız sayfa taşınmış olabilir.</p>
+        <Link to="/" className="btn btn-accent">Ana sayfaya dön</Link>
+      </div>
+    </section>
+  )
+}

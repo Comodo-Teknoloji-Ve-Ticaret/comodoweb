@@ -1,0 +1,28 @@
+# Comodo Teknoloji
+
+> Antalya merkezli yazılım ve teknoloji firması (Comodo Teknoloji Ticaret Limited Şirketi). Web sitesi, özel yazılım ve ERP, BT destek ve kurulum, BT ve güvenlik danışmanlığı, güvenlik kamera sistemleri, network ve siber güvenlik hizmetlerini tek ekipten verir. 6+ yıllık deneyim, 200+ tamamlanan proje, 7/24 destek.
+
+- Telefon / WhatsApp: +90 507 850 52 87
+- Adres: Kızılsaray, Şarampol Cd. Burak Apt., 07000 Muratpaşa / Antalya
+- Çalışma saatleri: Pazartesi–Cumartesi 09:00–18:00, 7/24 acil destek
+- Yerinde hizmet bölgeleri: Muratpaşa, Kepez, Konyaaltı, Lara, Belek, Serik, Manavgat, Side, Alanya, Kemer, Kaş, Kumluca
+- İlk görüşme ve keşif ücretsiz; standart keşiften sonra 24 saat içinde yazılı teklif.
+
+## Hizmetler
+- [Web Sitesi & Dijital](https://comodoteknoloji.com/hizmetler/web-sitesi): kurumsal web sitesi, e-ticaret, SEO ve GEO, Google/Meta reklamları, içerik ve çekim
+- [Yazılım & ERP](https://comodoteknoloji.com/hizmetler/yazilim-erp): özel yazılım, ERP kurulum ve entegrasyon, mobil uygulama, RFID, görüntü işleme
+- [BT Destek & Kurulum](https://comodoteknoloji.com/hizmetler/bt-destek): yerinde ve uzaktan destek, sunucu/bilgisayar kurulumu, bakım anlaşması (SLA), yedekleme
+- [BT & Güvenlik Danışmanlığı](https://comodoteknoloji.com/hizmetler/bt-danismanlik): ihtiyaç analizi, teknik şartname, teklif karşılaştırma, KVKK ve 5651 uyumu
+- [Güvenlik Kamera Sistemleri](https://comodoteknoloji.com/hizmetler/guvenlik-kamera): IP ve termal kamera, plaka tanıma ve bariyer, video analitiği, merkezi izleme
+- [Network & Siber Güvenlik](https://comodoteknoloji.com/hizmetler/network-altyapi): kurumsal Wi-Fi, yapısal kablolama, firewall, EDR, 5651 hotspot
+
+## Ürünler
+- [ComodoRFID](https://comodoteknoloji.com/urunler): otel demirbaş ve tekstil envanteri, UHF RFID
+- [Sürü Yönetim Sistemi](https://comodoteknoloji.com/urunler): büyükbaş hayvan, aşı, süt, kantar takibi
+- [HKS Paneli](https://comodoteknoloji.com/urunler): Hal Kayıt Sistemi bildirimleri ve künye bazlı stok
+- [Hotalyze](https://comodoteknoloji.com/urunler): otel yorumlarını tek panelde toplayan itibar yönetimi
+
+## Diğer
+- [Projeler](https://comodoteknoloji.com/projeler)
+- [Hakkımızda](https://comodoteknoloji.com/hakkimizda)
+- [İletişim](https://comodoteknoloji.com/iletisim)
