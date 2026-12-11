@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   MonitorSmartphone, LayoutDashboard, Wrench, Lightbulb, ScanEye, ShieldHalf, ExternalLink, Phone, MessageCircle, Menu, X, ArrowRight, MapPin, Mail, Clock, ChevronRight, Plus,
 } from 'lucide-react'
-import { company, services, waLink, projects, type IconName } from '../data/site'
+import { company, services, waLink, projects, type IconName, type Product } from '../data/site'
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`
 
@@ -203,5 +203,22 @@ export function ProjectCard({ p, as: H = 'h3' }: { p: (typeof projects)[number];
         <span className="project-url">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <ExternalLink size={14} aria-hidden="true" /></span>
       </div>
     </a>
+  )
+}
+
+export function ProductCard({ p, as: H = 'h3' }: { p: Product; as?: 'h2' | 'h3' }) {
+  return (
+    <article className="product-card reveal">
+      <img className="product-card-bg" src={asset(`img/urunler/${p.image}`)} alt="" width="1200" height="800" loading="lazy" />
+      <span className="tag">{p.tag}</span>
+      <div className="product-card-body">
+        <H>{p.name}</H>
+        <p>{p.text}</p>
+        <div className="product-actions">
+          <a href={waLink(`Merhaba, ${p.name} için demo talep ediyorum.`)} target="_blank" rel="noopener" className="btn btn-accent btn-sm">Demo iste <ArrowRight size={16} aria-hidden="true" /></a>
+          {p.url && <a href={p.url} target="_blank" rel="noopener" className="btn btn-glass btn-sm">Siteyi gör <ExternalLink size={16} aria-hidden="true" /></a>}
+        </div>
+      </div>
+    </article>
   )
 }

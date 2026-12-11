@@ -17,6 +17,8 @@
 - [Network & Siber Güvenlik](https://comodoteknoloji.com/hizmetler/network-altyapi): kurumsal Wi-Fi, yapısal kablolama, firewall, EDR, 5651 hotspot
 
 ## Ürünler
+- [RandevunHazır](https://randevunhazır.com): kuaför ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa ve stok
+- [Kurye Yönetim Sistemi](https://comodoteknoloji.com/urunler): sipariş atama, teslimat takibi ve kurye raporları
 - [ComodoRFID](https://comodoteknoloji.com/urunler): otel demirbaş ve tekstil envanteri, UHF RFID
 - [Sürü Yönetim Sistemi](https://comodoteknoloji.com/urunler): büyükbaş hayvan, aşı, süt, kantar takibi
 - [HKS Paneli](https://comodoteknoloji.com/urunler): Hal Kayıt Sistemi bildirimleri ve künye bazlı stok

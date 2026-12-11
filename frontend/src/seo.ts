@@ -124,8 +124,8 @@ export const pages: PageMeta[] = [
   ...services.map(serviceMeta),
   {
     path: '/urunler',
-    title: 'Yazılım Ürünlerimiz: ComodoRFID, Sürü Yönetimi, HKS, Hotalyze | Comodo Teknoloji',
-    description: 'Comodo Teknoloji’nin kendi geliştirdiği yazılımlar: otel RFID envanter, sürü yönetimi, HKS bildirim paneli ve otel itibar yönetimi.',
+    title: 'Yazılım Ürünlerimiz: RandevunHazır, Kurye, ComodoRFID, Hotalyze | Comodo Teknoloji',
+    description: 'Comodo Teknoloji’nin kendi geliştirdiği yazılımlar: kuaför randevu sistemi, kurye yönetimi, otel RFID envanter, otel itibar yönetimi, sürü yönetimi ve HKS paneli.',
     jsonLd: [
       ...products.map((p) => ({
         '@context': 'https://schema.org',
@@ -134,6 +134,8 @@ export const pages: PageMeta[] = [
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
         description: p.text,
+        image: `${SITE_URL}/img/urunler/${p.image}`,
+        ...(p.url ? { url: p.url } : {}),
         publisher: { '@id': orgId },
       })),
       crumbs([['Ürünler', '/urunler']]),

@@ -6,7 +6,7 @@ import {
 import {
   company, services, products, projects, brands, process, homeFaqs, stats, waLink,
 } from '../data/site'
-import { asset, Breadcrumb, CtaBand, Faq, ProjectCard, ServiceCard, ServiceIcon, WhatsAppIcon } from '../components/ui'
+import { asset, Breadcrumb, CtaBand, Faq, ProductCard, ProjectCard, ServiceCard, ServiceIcon, WhatsAppIcon } from '../components/ui'
 
 /* ───────────── Ana sayfa ───────────── */
 export function Home() {
@@ -106,13 +106,7 @@ export function Home() {
             <h2 className="h2">Sahada test edilmiş, hazır ürünler.</h2>
           </div>
           <div className="product-grid">
-            {products.map((p) => (
-              <article key={p.name} className="product-card reveal">
-                <span className="tag">{p.tag}</span>
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-              </article>
-            ))}
+            {products.map((p) => <ProductCard key={p.name} p={p} />)}
           </div>
           <Link to="/urunler" className="link-arrow link-light">Ürünleri incele <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
@@ -281,9 +275,7 @@ export function ServiceDetail() {
               <Link to="/urunler" className="link-arrow link-light">Ürünleri incele <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
             <div className="product-grid">
-              {products.map((p) => (
-                <article key={p.name} className="product-card reveal"><span className="tag">{p.tag}</span><h3>{p.name}</h3><p>{p.text}</p></article>
-              ))}
+              {products.map((p) => <ProductCard key={p.name} p={p} />)}
             </div>
           </div>
         </section>
@@ -320,15 +312,8 @@ export function Products() {
     <>
       <PageHero title="Yazılım ürünlerimiz" text="Kendi geliştirdiğimiz, sahada kullanılan hazır yazılımlar. İşletmenize uyarlayıp hızlıca devreye alıyoruz." crumbs={[['Ürünler']]} />
       <section className="section">
-        <div className="container product-grid light">
-          {products.map((p) => (
-            <article key={p.name} className="product-card reveal">
-              <span className="tag">{p.tag}</span>
-              <h2>{p.name}</h2>
-              <p>{p.text}</p>
-              <a href={waLink(`Merhaba, ${p.name} için demo talep ediyorum.`)} target="_blank" rel="noopener" className="link-arrow">Demo iste <ArrowRight size={16} aria-hidden="true" /></a>
-            </article>
-          ))}
+        <div className="container product-grid">
+          {products.map((p) => <ProductCard key={p.name} p={p} as="h2" />)}
         </div>
       </section>
       <CtaBand title="Hazır ürün yetmiyor mu?" text="İşinize özel yazılımı birlikte tasarlayalım." />

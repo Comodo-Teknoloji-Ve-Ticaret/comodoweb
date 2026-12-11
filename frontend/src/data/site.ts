@@ -137,7 +137,7 @@ export const services: Service[] = [
       'Comodo Teknoloji, işletmelere özel yazılım geliştirir, ERP sistemlerini kurar ve mevcut sistemlerle (PMS, muhasebe, HKS, plaka tanıma) entegre eder. Web paneli, iOS ve Android uygulamaları, RFID ve görüntü işleme çözümleri tek ekipten sunulur.',
     image: 'yazilim-erp.jpg',
     highlights: [
-      { value: '4', label: 'kendi yazılım ürünümüz' },
+      { value: '6', label: 'kendi yazılım ürünümüz' },
       { value: 'Web + Mobil', label: 'iOS ve Android' },
       { value: 'API', label: 'her sisteme entegrasyon' },
     ],
@@ -193,7 +193,7 @@ export const services: Service[] = [
       { q: 'Hazır ERP mi, özel yazılım mı almalıyım?', a: 'Süreçleriniz standartsa hazır ERP daha hızlı ve ekonomiktir. Sektörünüze özgü işler varsa ERP’yi özel modüllerle tamamlarız. Karar öncesi ücretsiz ihtiyaç analizi yapıyoruz.' },
       { q: 'Mevcut programımdaki veriler kaybolur mu?', a: 'Hayır. Veri aktarımı planlanır, eski ve yeni sistem bir süre paralel çalıştırılır.' },
       { q: 'Yazılımın kaynak kodu kimde kalır?', a: 'Size özel geliştirilen yazılımlarda kaynak kodu ve dokümantasyon sözleşmeye göre size teslim edilir.' },
-      { q: 'Kendi ürünleriniz var mı?', a: 'Evet: ComodoRFID, Sürü Yönetim Sistemi, HKS Paneli ve Hotalyze. Ürünler sayfasından inceleyebilirsiniz.' },
+      { q: 'Kendi ürünleriniz var mı?', a: 'Evet: RandevunHazır, Kurye Yönetim Sistemi, ComodoRFID, Hotalyze, Sürü Yönetim Sistemi ve HKS Paneli. Ürünler sayfasından inceleyebilirsiniz.' },
     ],
     keywords: 'erp yazılımı antalya, özel yazılım geliştirme, mobil uygulama, rfid takip sistemi, yazılım firması antalya',
   },
@@ -444,17 +444,28 @@ export const services: Service[] = [
   },
 ]
 
-export const products = [
-  { name: 'ComodoRFID', tag: 'Otel envanter', text: 'Otel demirbaş ve tekstilini UHF RFID ile oda oda sayın; zimmet, transfer ve kayıp raporu.' },
-  { name: 'Sürü Yönetim Sistemi', tag: 'Hayvancılık', text: 'Hayvan kartı, aşı, tohumlama, süt ve kantar takibi; web, mobil ve RFID.' },
-  { name: 'HKS Paneli', tag: 'Hal Kayıt Sistemi', text: 'HKS satış, alış ve sevk bildirimleri tek panelden; künye bazlı stok, toplu Excel.' },
-  { name: 'Hotalyze', tag: 'Otel itibar yönetimi', text: 'Google, Tripadvisor, HolidayCheck ve diğer platformlardaki yorumlar tek ekranda, tek puanla.' },
+export interface Product {
+  name: string
+  tag: string
+  text: string
+  image: string
+  url?: string
+}
+
+export const products: Product[] = [
+  { name: 'RandevunHazır', tag: 'Kuaför & salon randevu', text: 'Kuaför ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, stok ve paket takibi; tek panelden.', image: 'randevunhazir.jpg', url: 'https://randevunhazır.com' },
+  { name: 'Kurye Yönetim Sistemi', tag: 'Kurye & teslimat', text: 'Siparişleri kuryelere atayın, teslimat durumunu anlık takip edin, kurye ve teslimat raporlarını tek ekranda görün.', image: 'kurye.jpg' },
+  { name: 'ComodoRFID', tag: 'Otel envanter', text: 'Otel demirbaş ve tekstilini UHF RFID ile oda oda sayın; zimmet, transfer ve kayıp raporu.', image: 'comodorfid.jpg' },
+  { name: 'Hotalyze', tag: 'Otel itibar yönetimi', text: 'Google, Tripadvisor, HolidayCheck ve diğer platformlardaki yorumlar tek ekranda, tek puanla.', image: 'hotalyze.jpg' },
+  { name: 'Sürü Yönetim Sistemi', tag: 'Hayvancılık', text: 'Hayvan kartı, aşı, tohumlama, süt ve kantar takibi; web, mobil ve RFID küpe.', image: 'suru.jpg' },
+  { name: 'HKS Paneli', tag: 'Hal Kayıt Sistemi', text: 'HKS satış, alış ve sevk bildirimleri tek panelden; künye bazlı stok, toplu Excel.', image: 'hks.jpg' },
 ]
 
 export const projects = [
   { name: 'MC Raft Antalya', type: 'Rafting firması · 3 dil, aktivite paketleri', url: 'https://mcraftantalya.com/', image: 'mcraft.jpg', live: true },
   { name: 'Rich Garage', type: 'Araç bakım & detailing · 3D tur, simülatör', url: 'https://richgarage.com.tr/', image: 'richgarage.jpg', live: true },
   { name: 'Luxury Garage', type: 'PPF & cam filmi · PPF simülatörü, teklif formu', url: 'https://luxurycarantalya.com.tr/', image: 'luxurygarage.jpg', live: true },
+  { name: 'KTL Lojistik', type: 'Lojistik firması · teklif formu, yönetim paneli', url: 'https://comodo-teknoloji-ve-ticaret.github.io/KTL-Lojistik/', image: 'ktl.jpg', live: true },
   { name: 'Diş Kliniği', type: 'Klinik tasarım örneği · online randevu', url: 'https://comodo-teknoloji-ve-ticaret.github.io/dental/', image: 'dental.jpg', live: false },
   { name: 'Lüks Emlak', type: 'Emlak tasarım örneği · filtre, favori, hesaplayıcı', url: 'https://comodo-teknoloji-ve-ticaret.github.io/EMLAK/', image: 'emlak.jpg', live: false },
   { name: 'Diyetisyen Kliniği', type: 'Sağlık tasarım örneği · randevu, hesaplayıcı', url: 'https://comodo-teknoloji-ve-ticaret.github.io/diyetisyen/', image: 'diyetisyen.jpg', live: false },
