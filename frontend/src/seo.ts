@@ -31,7 +31,10 @@ const organization = {
     postalCode: '07000',
     addressCountry: 'TR',
   },
-  areaServed: company.districts.map((d) => ({ '@type': 'Place', name: `${d}, Antalya` })),
+  areaServed: [
+    ...company.districts.map((d) => ({ '@type': 'Place', name: `${d}, Antalya` })),
+    ...company.regions.map((r) => ({ '@type': 'Place', name: r.name })),
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -80,7 +83,7 @@ const serviceMeta = (s: Service): PageMeta => ({
       name: s.title,
       description: s.answer,
       provider: { '@id': orgId },
-      areaServed: 'Antalya',
+      areaServed: ['Antalya', ...company.regions.map((r) => r.name)],
       url: `${SITE_URL}/hizmetler/${s.slug}`,
       hasOfferCatalog: {
         '@type': 'OfferCatalog',

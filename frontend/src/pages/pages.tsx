@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
-  ArrowRight, Check, ShieldCheck, FileText, Clock4, KeyRound, Phone, Mail, MapPin, Clock, ExternalLink, Star, Users, Zap,
+  ArrowRight, Check, ShieldCheck, FileText, Clock4, KeyRound, Phone, Mail, MapPin, Clock, Star, Users, Zap, Building2,
 } from 'lucide-react'
 import {
   company, services, products, projects, brands, process, homeFaqs, stats, waLink,
 } from '../data/site'
-import { asset, Breadcrumb, CtaBand, Faq, ServiceCard, ServiceIcon, WhatsAppIcon } from '../components/ui'
+import { asset, Breadcrumb, CtaBand, Faq, ProjectCard, ServiceCard, ServiceIcon, WhatsAppIcon } from '../components/ui'
 
 /* ───────────── Ana sayfa ───────────── */
 export function Home() {
@@ -128,14 +128,7 @@ export function Home() {
             <Link to="/projeler" className="link-arrow">Tüm projeler <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="project-grid">
-            {projects.filter((p) => p.live).map((p) => (
-              <a key={p.name} href={p.url} target="_blank" rel="noopener" className="project-card reveal">
-                <span className="live"><span className="dot" />Yayında</span>
-                <h3>{p.name}</h3>
-                <p>{p.type}</p>
-                <span className="project-url">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <ExternalLink size={14} aria-hidden="true" /></span>
-              </a>
-            ))}
+            {projects.filter((p) => p.live).map((p) => <ProjectCard key={p.name} p={p} />)}
           </div>
           <div className="brands" aria-label="Çalıştığımız markalar">
             {brands.map((b) => <span key={b}>{b}</span>)}
@@ -193,18 +186,19 @@ export function ServiceDetail() {
   return (
     <>
       <section className="service-hero">
-        <div className="container service-hero-grid">
-          <div>
-            <Breadcrumb items={[['Hizmetler', '/hizmetler'], [s.title]]} />
-            <span className="service-icon lg"><ServiceIcon name={s.icon} size={30} /></span>
-            <h1>{s.title}</h1>
-            <p className="lead">{s.short}</p>
-            <div className="hero-actions">
-              <Link to={`/iletisim?hizmet=${s.slug}`} className="btn btn-accent btn-lg">Teklif Al <ArrowRight size={20} aria-hidden="true" /></Link>
-              <a href={company.phoneHref} className="btn btn-ghost btn-lg"><Phone size={20} aria-hidden="true" /> {company.phone}</a>
-            </div>
+        <img className="service-hero-bg" src={asset(`img/${s.image}`)} alt="" width="1400" height="933" fetchPriority="high" />
+        <div className="container service-hero-inner">
+          <Breadcrumb items={[['Hizmetler', '/hizmetler'], [s.title]]} />
+          <span className="service-icon glass lg"><ServiceIcon name={s.icon} size={30} /></span>
+          <h1>{s.title}</h1>
+          <p className="lead">{s.short}</p>
+          <div className="hero-actions">
+            <Link to={`/iletisim?hizmet=${s.slug}`} className="btn btn-accent btn-lg">Teklif Al <ArrowRight size={20} aria-hidden="true" /></Link>
+            <a href={company.phoneHref} className="btn btn-glass btn-lg"><Phone size={20} aria-hidden="true" /> {company.phone}</a>
           </div>
-          <img className="service-hero-img" src={asset(`img/${s.image}`)} alt={s.title} width="1400" height="933" fetchPriority="high" />
+          <ul className="highlights">
+            {s.highlights.map((h) => <li key={h.label}><strong>{h.value}</strong><span>{h.label}</span></li>)}
+          </ul>
         </div>
       </section>
 
@@ -215,13 +209,35 @@ export function ServiceDetail() {
             <p className="answer-label"><Zap size={16} aria-hidden="true" /> Kısaca</p>
             <p>{s.answer}</p>
           </aside>
+          <div className="intro">{s.intro.map((t) => <p key={t}>{t}</p>)}</div>
         </div>
       </section>
 
       <section className="section pt-0">
+        <div className="container features">
+          {s.sections.map((sec, i) => (
+            <article key={sec.title} className={`feature reveal${i % 2 ? ' flip' : ''}`}>
+              <div className="feature-media">
+                <img src={asset(`img/${sec.image}`)} alt={sec.title} width="1200" height="800" loading="lazy" />
+                <span className="feature-no">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="feature-text">
+                <h2>{sec.title}</h2>
+                <p>{sec.text}</p>
+                <ul>{sec.bullets.map((b) => <li key={b}><Check size={18} aria-hidden="true" />{b}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-dark">
         <div className="container">
-          <h2 className="h2">Neler yapıyoruz?</h2>
-          <div className="include-grid">
+          <div className="section-head">
+            <p className="eyebrow eyebrow-light">Her projede</p>
+            <h2 className="h2">Teslimata dahil olanlar</h2>
+          </div>
+          <div className="include-grid dark">
             {s.includes.map((i) => (
               <div key={i.title} className="include reveal"><Check size={20} aria-hidden="true" /><div><h3>{i.title}</h3><p>{i.text}</p></div></div>
             ))}
@@ -236,25 +252,59 @@ export function ServiceDetail() {
             <ul className="who">{s.forWho.map((w) => <li key={w}><Check size={18} aria-hidden="true" />{w}</li>)}</ul>
           </div>
           <div>
-            <h2 className="h2">Süreç</h2>
-            <ol className="mini-steps">{s.steps.map((st, i) => <li key={st}><span>{i + 1}</span>{st}</li>)}</ol>
+            <h2 className="h2">Nasıl ilerliyoruz?</h2>
+            <ol className="timeline">
+              {s.steps.map((st, i) => (
+                <li key={st.title}><span>{i + 1}</span><div><strong>{st.title}</strong><p>{st.text}</p></div></li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      {s.related === 'projects' && (
+        <section className="section">
+          <div className="container">
+            <div className="section-head row">
+              <h2 className="h2">Yaptığımız web siteleri</h2>
+              <Link to="/projeler" className="link-arrow">Tüm projeler <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <div className="project-grid">{projects.filter((p) => p.live).map((p) => <ProjectCard key={p.name} p={p} />)}</div>
+          </div>
+        </section>
+      )}
+      {s.related === 'products' && (
+        <section className="section section-dark">
+          <div className="container">
+            <div className="section-head row">
+              <h2 className="h2">Kendi yazılım ürünlerimiz</h2>
+              <Link to="/urunler" className="link-arrow link-light">Ürünleri incele <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <div className="product-grid">
+              {products.map((p) => (
+                <article key={p.name} className="product-card reveal"><span className="tag">{p.tag}</span><h3>{p.name}</h3><p>{p.text}</p></article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={`section${s.related ? ' section-muted' : ''}`}>
         <div className="container narrow">
           <h2 className="h2">Sık sorulan sorular</h2>
           <Faq items={s.faqs} />
         </div>
       </section>
 
-      <section className="section pt-0">
+      <section className="section">
         <div className="container">
-          <h2 className="h3-title">Diğer hizmetler</h2>
+          <h2 className="h3-title">Diğer hizmetlerimiz</h2>
           <div className="other-services">
             {others.map((o) => (
-              <Link key={o.slug} to={`/hizmetler/${o.slug}`}><ServiceIcon name={o.icon} size={20} />{o.title}<ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link key={o.slug} to={`/hizmetler/${o.slug}`}>
+                <img src={asset(`img/${o.image}`)} alt="" width="1400" height="933" loading="lazy" />
+                <span><ServiceIcon name={o.icon} size={18} />{o.title}</span>
+              </Link>
             ))}
           </div>
         </div>
@@ -292,22 +342,16 @@ export function Projects() {
     <>
       <PageHero title="Projelerimiz" text="Yayındaki müşteri sitelerimiz ve sektörlere göre hazırladığımız tasarım örnekleri." crumbs={[['Projeler']]} />
       <section className="section">
-        <div className="container project-grid">
-          {projects.map((p) => {
-            const inner = (
-              <>
-                <span className={p.live ? 'live' : 'live sample'}><span className="dot" />{p.live ? 'Yayında' : 'Örnek'}</span>
-                <h2>{p.name}</h2>
-                <p>{p.type}</p>
-                {p.url && <span className="project-url">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <ExternalLink size={14} aria-hidden="true" /></span>}
-              </>
-            )
-            return p.url ? (
-              <a key={p.name} href={p.url} target="_blank" rel="noopener" className="project-card reveal">{inner}</a>
-            ) : (
-              <div key={p.name} className="project-card reveal">{inner}</div>
-            )
-          })}
+        <div className="container">
+          <h2 className="h2">Yayındaki web siteleri</h2>
+          <div className="project-grid">
+            {projects.filter((p) => p.live).map((p) => <ProjectCard key={p.name} p={p} />)}
+          </div>
+          <h2 className="h2 mt-xl">Sektörel tasarım ve yazılım örnekleri</h2>
+          <p className="muted">Klinik, emlak, sağlık gibi sektörler için hazırladığımız, canlı olarak inceleyebileceğiniz örnek çalışmalar.</p>
+          <div className="project-grid">
+            {projects.filter((p) => !p.live).map((p) => <ProjectCard key={p.name} p={p} />)}
+          </div>
         </div>
       </section>
       <section className="section section-muted">
@@ -346,8 +390,19 @@ export function About() {
       <section className="section section-muted">
         <div className="container">
           <h2 className="h2">Hizmet bölgelerimiz</h2>
-          <p className="muted">Yerinde hizmet verdiğimiz Antalya ilçeleri. Yazılım ve web projelerinde Türkiye geneline uzaktan çalışıyoruz.</p>
-          <div className="chips">{company.districts.map((d) => <span key={d}><MapPin size={14} aria-hidden="true" />{d}</span>)}</div>
+          <p className="muted">Antalya merkezliyiz; Akdeniz ve Ege’de yerinde hizmet veriyoruz. Yazılım ve web projelerinde Türkiye geneline uzaktan çalışıyoruz.</p>
+          <div className="region-grid">
+            <div className="region-card main">
+              <span className="region-head"><Building2 size={22} aria-hidden="true" /><strong>Antalya</strong><em>Merkez</em></span>
+              <div className="chips">{company.districts.map((d) => <span key={d}><MapPin size={14} aria-hidden="true" />{d}</span>)}</div>
+            </div>
+            {company.regions.map((r) => (
+              <div key={r.name} className="region-card">
+                <span className="region-head"><MapPin size={22} aria-hidden="true" /><strong>{r.name}</strong></span>
+                <p>{r.note}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       <CtaBand />

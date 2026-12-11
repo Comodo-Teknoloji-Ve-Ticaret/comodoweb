@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
-  Globe, CodeXml, Headset, Compass, Cctv, Network, Phone, MessageCircle, Menu, X, ArrowRight, MapPin, Mail, Clock, ChevronRight, Plus,
+  MonitorSmartphone, LayoutDashboard, Wrench, Lightbulb, ScanEye, ShieldHalf, ExternalLink, Phone, MessageCircle, Menu, X, ArrowRight, MapPin, Mail, Clock, ChevronRight, Plus,
 } from 'lucide-react'
-import { company, services, waLink, type IconName } from '../data/site'
+import { company, services, waLink, projects, type IconName } from '../data/site'
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`
 
-const icons = { globe: Globe, code: CodeXml, headset: Headset, compass: Compass, cctv: Cctv, network: Network }
+const icons = { web: MonitorSmartphone, software: LayoutDashboard, support: Wrench, consult: Lightbulb, camera: ScanEye, security: ShieldHalf }
 export const ServiceIcon = ({ name, size = 24 }: { name: IconName; size?: number }) => {
   const I = icons[name]
   return <I size={size} strokeWidth={1.75} aria-hidden="true" />
@@ -181,10 +181,27 @@ export function CtaBand({ title = 'Ne lazım, anlatın. 24 saatte yazılı tekli
 export function ServiceCard({ s }: { s: (typeof services)[number] }) {
   return (
     <Link to={`/hizmetler/${s.slug}`} className="service-card reveal">
-      <span className="service-icon"><ServiceIcon name={s.icon} size={26} /></span>
-      <h3>{s.title}</h3>
-      <p>{s.short}</p>
-      <span className="service-more">İncele <ArrowRight size={16} aria-hidden="true" /></span>
+      <img className="service-card-bg" src={asset(`img/${s.image}`)} alt="" width="1400" height="933" loading="lazy" />
+      <span className="service-icon glass"><ServiceIcon name={s.icon} size={26} /></span>
+      <div className="service-card-body">
+        <h3>{s.title}</h3>
+        <p>{s.short}</p>
+        <span className="service-more">İncele <ArrowRight size={16} aria-hidden="true" /></span>
+      </div>
     </Link>
+  )
+}
+
+export function ProjectCard({ p, as: H = 'h3' }: { p: (typeof projects)[number]; as?: 'h2' | 'h3' }) {
+  return (
+    <a href={p.url} target="_blank" rel="noopener" className="project-card reveal">
+      <img className="project-shot" src={asset(`img/projeler/${p.image}`)} alt={`${p.name} web sitesi ekran görüntüsü`} width="1200" height="750" loading="lazy" />
+      <div className="project-body">
+        <span className={p.live ? 'live' : 'live sample'}><span className="dot" />{p.live ? 'Yayında' : 'Örnek çalışma'}</span>
+        <H>{p.name}</H>
+        <p>{p.type}</p>
+        <span className="project-url">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <ExternalLink size={14} aria-hidden="true" /></span>
+      </div>
+    </a>
   )
 }
