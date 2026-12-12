@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Header, Footer, MobileBar } from './components/ui'
-import { Home, ServicesIndex, ServiceDetail, Products, Projects, About, Contact, NotFound } from './pages/pages'
+import { Home, ServicesIndex, ServiceDetail, Products, ProductDetail, Projects, About, Contact, NotFound } from './pages/pages'
 import { headTags, metaFor } from './seo'
 
 /** Sayfa değişiminde <head> etiketlerini (title, description, canonical, JSON-LD) günceller */
 function HeadSync() {
-  const { pathname, hash } = useLocation()
+  const { pathname } = useLocation()
   useEffect(() => {
     const m = metaFor(pathname)
     document.title = m.title
@@ -17,14 +17,8 @@ function HeadSync() {
       el.setAttribute('data-seo', '')
       document.head.appendChild(el)
     })
-    // #ürün bağlantısıyla gelindiyse ilgili karta kaydır ve kısa süre vurgula
-    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
-    if (!target) { window.scrollTo(0, 0); return }
-    target.classList.add('in', 'is-target')
-    requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }))
-    const t = setTimeout(() => target.classList.remove('is-target'), 2400)
-    return () => clearTimeout(t)
-  }, [pathname, hash])
+    window.scrollTo(0, 0)
+  }, [pathname])
   return null
 }
 
@@ -64,6 +58,7 @@ export default function App() {
           <Route path="/hizmetler" element={<ServicesIndex />} />
           <Route path="/hizmetler/:slug" element={<ServiceDetail />} />
           <Route path="/urunler" element={<Products />} />
+          <Route path="/urunler/:slug" element={<ProductDetail />} />
           <Route path="/projeler" element={<Projects />} />
           <Route path="/hakkimizda" element={<About />} />
           <Route path="/iletisim" element={<Contact />} />

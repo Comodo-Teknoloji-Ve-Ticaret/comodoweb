@@ -1,4 +1,4 @@
-import { SITE_URL, company, services, homeFaqs, products, type Service } from './data/site'
+import { SITE_URL, company, services, homeFaqs, products, type Product, type Service } from './data/site'
 
 export interface PageMeta {
   path: string
@@ -96,6 +96,30 @@ const serviceMeta = (s: Service): PageMeta => ({
   ],
 })
 
+const productMeta = (p: Product): PageMeta => ({
+  path: `/urunler/${p.slug}`,
+  title: `${p.headline.split(':')[0]} | ${p.tag} | Comodo Teknoloji`,
+  description: p.answer.slice(0, 158).replace(/\s\S*$/, '') + '…',
+  image: `/img/urunler/${p.image}`,
+  jsonLd: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: p.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: p.platforms.join(', '),
+      description: p.answer,
+      featureList: p.modules.map((m) => m.title),
+      image: `${SITE_URL}/img/urunler/${p.image}`,
+      url: `${SITE_URL}/urunler/${p.slug}`,
+      ...(p.url ? { sameAs: [p.url] } : {}),
+      publisher: { '@id': orgId },
+    },
+    faqLd(p.faqs),
+    crumbs([['Ürünler', '/urunler'], [p.name, `/urunler/${p.slug}`]]),
+  ],
+})
+
 export const pages: PageMeta[] = [
   {
     path: '/',
@@ -127,20 +151,15 @@ export const pages: PageMeta[] = [
     title: 'Yazılım Ürünlerimiz: RandevunHazır, Kurye, ComodoRFID, Hotalyze | Comodo Teknoloji',
     description: 'Comodo Teknoloji’nin kendi geliştirdiği yazılımlar: kuaför randevu sistemi, kurye yönetimi, otel RFID envanter, otel itibar yönetimi, sürü yönetimi ve HKS paneli.',
     jsonLd: [
-      ...products.map((p) => ({
+      {
         '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: p.name,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, iOS, Android',
-        description: p.text,
-        image: `${SITE_URL}/img/urunler/${p.image}`,
-        ...(p.url ? { url: p.url } : {}),
-        publisher: { '@id': orgId },
-      })),
+        '@type': 'ItemList',
+        itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE_URL}/urunler/${p.slug}` })),
+      },
       crumbs([['Ürünler', '/urunler']]),
     ],
   },
+  ...products.map(productMeta),
   {
     path: '/projeler',
     title: 'Projelerimiz | Comodo Teknoloji',

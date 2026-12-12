@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   MonitorSmartphone, LayoutDashboard, Wrench, Lightbulb, ScanEye, ShieldHalf, ExternalLink, Phone, MessageCircle, Menu, X, ArrowRight, MapPin, Mail, Clock, ChevronRight, Plus,
 } from 'lucide-react'
-import { company, services, slugify, waLink, type IconName, type Product, type Project } from '../data/site'
+import { company, services, waLink, type IconName, type Product, type Project } from '../data/site'
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`
 
@@ -54,7 +54,7 @@ export function Header() {
   }, [open])
 
   return (
-    <header className={`site-header${scrolled && !open ? ' is-scrolled' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
+    <header className={`site-header${scrolled && !open ? ' is-scrolled' : ''}${pathname === '/' && !scrolled && !open ? ' is-dark' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
       <span className="scroll-progress" aria-hidden="true" />
       <a href="#main" className="skip-link">İçeriğe geç</a>
       <div className="container header-inner">
@@ -222,15 +222,16 @@ export function ProjectCard({ p, as: H = 'h3' }: { p: Project; as?: 'h2' | 'h3' 
 
 export function ProductCard({ p, as: H = 'h3' }: { p: Product; as?: 'h2' | 'h3' }) {
   return (
-    <article id={slugify(p.name)} className="product-card reveal">
+    <article className="product-card reveal">
       <img className="product-card-bg" src={asset(`img/urunler/${p.image}`)} alt="" width="1200" height="800" loading="lazy" />
       <span className="tag">{p.tag}</span>
       <div className="product-card-body">
-        <H>{p.name}</H>
+        {/* Başlıktaki bağlantı ::after ile tüm kartı kaplar: kartın her yeri ürün sayfasını açar */}
+        <H><Link to={`/urunler/${p.slug}`} className="card-link">{p.name}</Link></H>
         <p>{p.text}</p>
         <div className="product-actions">
-          <a href={waLink(`Merhaba, ${p.name} için demo talep ediyorum.`)} target="_blank" rel="noopener" className="btn btn-accent btn-sm">Demo iste <ArrowRight size={16} aria-hidden="true" /></a>
-          {p.url && <a href={p.url} target="_blank" rel="noopener" className="btn btn-glass btn-sm">Siteyi gör <ExternalLink size={16} aria-hidden="true" /></a>}
+          <span className="btn btn-accent btn-sm" aria-hidden="true">İncele <ArrowRight size={16} /></span>
+          <a href={waLink(`Merhaba, ${p.name} için demo talep ediyorum.`)} target="_blank" rel="noopener" className="btn btn-glass btn-sm">Demo iste</a>
         </div>
       </div>
     </article>

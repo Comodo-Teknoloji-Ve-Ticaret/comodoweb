@@ -17,12 +17,12 @@
 - [Network & Siber Güvenlik](https://comodoteknoloji.com/hizmetler/network-altyapi): kurumsal Wi-Fi, yapısal kablolama, firewall, EDR, 5651 hotspot
 
 ## Ürünler
-- [RandevunHazır](https://randevunhazır.com): kuaför ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa ve stok
-- [Kurye Yönetim Sistemi](https://comodoteknoloji.com/urunler): sipariş atama, teslimat takibi ve kurye raporları
-- [ComodoRFID](https://comodoteknoloji.com/urunler): otel demirbaş ve tekstil envanteri, UHF RFID
-- [Sürü Yönetim Sistemi](https://comodoteknoloji.com/urunler): büyükbaş hayvan, aşı, süt, kantar takibi
-- [HKS Paneli](https://comodoteknoloji.com/urunler): Hal Kayıt Sistemi bildirimleri ve künye bazlı stok
-- [Hotalyze](https://comodoteknoloji.com/urunler): otel yorumlarını tek panelde toplayan itibar yönetimi
+- [RandevunHazır](https://comodoteknoloji.com/urunler/randevunhazir): kuaför ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, stok ve paket (ürün sitesi: https://randevunhazır.com)
+- [Kurye Yönetim Sistemi](https://comodoteknoloji.com/urunler/kurye-yonetim-sistemi): sipariş atama, teslimat takibi ve kurye raporları
+- [ComodoRFID](https://comodoteknoloji.com/urunler/comodorfid): otel demirbaş ve tekstil envanteri, UHF RFID, Android el terminali
+- [Hotalyze](https://comodoteknoloji.com/urunler/hotalyze): 9 platformdaki otel yorumlarını ortak 10'luk ölçekte toplayan itibar analizi
+- [Sürü Yönetim Sistemi](https://comodoteknoloji.com/urunler/suru-yonetim-sistemi): büyükbaş hayvan kartı, aşı, üreme, süt, kantar; web, mobil, RFID
+- [HKS Paneli](https://comodoteknoloji.com/urunler/hks-paneli): Hal Kayıt Sistemi bildirimleri, künye bazlı stok, Logo/Netsis/Mikro aktarımı
 
 ## Diğer
 - [Projeler](https://comodoteknoloji.com/projeler)

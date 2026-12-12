@@ -445,20 +445,240 @@ export const services: Service[] = [
 ]
 
 export interface Product {
+  slug: string
   name: string
   tag: string
+  /** Kart üzerindeki kısa metin */
   text: string
   image: string
+  /** Ürünün kendi web sitesi (varsa) */
   url?: string
+  /** Detay sayfası başlığı */
+  headline: string
+  /** GEO: yapay zekâ asistanlarının alıntılayabileceği kısa özet */
+  answer: string
+  intro: string[]
+  specs: string[]
+  highlights: { value: string; label: string }[]
+  modules: { title: string; text: string }[]
+  forWho: string[]
+  platforms: string[]
+  faqs: { q: string; a: string }[]
 }
 
 export const products: Product[] = [
-  { name: 'RandevunHazır', tag: 'Kuaför & salon randevu', text: 'Kuaför ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, stok ve paket takibi; tek panelden.', image: 'randevunhazir.jpg', url: 'https://randevunhazır.com' },
-  { name: 'Kurye Yönetim Sistemi', tag: 'Kurye & teslimat', text: 'Siparişleri kuryelere atayın, teslimat durumunu anlık takip edin, kurye ve teslimat raporlarını tek ekranda görün.', image: 'kurye.jpg' },
-  { name: 'ComodoRFID', tag: 'Otel envanter', text: 'Otel demirbaş ve tekstilini UHF RFID ile oda oda sayın; zimmet, transfer ve kayıp raporu.', image: 'comodorfid.jpg' },
-  { name: 'Hotalyze', tag: 'Otel itibar yönetimi', text: 'Google, Tripadvisor, HolidayCheck ve diğer platformlardaki yorumlar tek ekranda, tek puanla.', image: 'hotalyze.jpg' },
-  { name: 'Sürü Yönetim Sistemi', tag: 'Hayvancılık', text: 'Hayvan kartı, aşı, tohumlama, süt ve kantar takibi; web, mobil ve RFID küpe.', image: 'suru.jpg' },
-  { name: 'HKS Paneli', tag: 'Hal Kayıt Sistemi', text: 'HKS satış, alış ve sevk bildirimleri tek panelden; künye bazlı stok, toplu Excel.', image: 'hks.jpg' },
+  {
+    slug: 'randevunhazir',
+    name: 'RandevunHazır',
+    tag: 'Kuaför & salon randevu',
+    text: 'Kuaför ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, stok ve paket takibi; tek panelden.',
+    image: 'randevunhazir.jpg',
+    url: 'https://randevunhazır.com',
+    headline: 'RandevunHazır: Salonunuz için online randevu ve işletme yönetimi',
+    answer:
+      'RandevunHazır, Comodo Teknoloji’nin kuaför, berber ve güzellik salonları için geliştirdiği online randevu ve salon yönetim programıdır. Müşteriler salonun bağlantısından 7/24 randevu alır; randevu takvimi, WhatsApp hatırlatma, müşteri kartı, kasa ve adisyon, personel primleri, stok ve paket satışı tek panelden yönetilir. Tek paket, sabit aylık fiyatla sunulur.',
+    intro: [
+      'Defter ve telefonla randevu tutmak, yoğun saatlerde kaçan aramalar ve unutulan randevular salonların en çok vakit kaybettiği işlerdir. RandevunHazır bu işleri tek bir panelde toplar.',
+      'Salonunuza özel bir randevu bağlantısı oluşturulur. Müşteriniz bu bağlantıdan uygun saati ve personeli seçerek randevusunu gece 11’de bile alabilir; randevu öncesi WhatsApp hatırlatması gider.',
+    ],
+    specs: ['Online randevu sayfası', 'WhatsApp hatırlatma', 'Kasa & adisyon', 'Stok & paket', 'Çoklu şube', 'Web + mobil uyumlu'],
+    highlights: [
+      { value: '7/24', label: 'online randevu' },
+      { value: 'Tek paket', label: 'tüm özellikler dahil' },
+      { value: 'Aynı gün', label: 'kurulum ve geçiş' },
+    ],
+    modules: [
+      { title: 'Online randevu sayfası', text: 'Salonunuza özel bağlantı; müşteri hizmeti, personeli ve saati kendisi seçer.' },
+      { title: 'WhatsApp hatırlatma', text: 'Randevu öncesi müşteriye hatırlatma mesajı; unutulan randevu azalır.' },
+      { title: 'Randevu takvimi', text: 'Personel bazlı günlük ve haftalık takvim, sürükle-bırak düzenleme.' },
+      { title: 'Müşteri kartı ve boya formülü', text: 'Geçmiş işlemler, notlar ve boya formülleri müşteri kartında saklanır.' },
+      { title: 'Kasa ve adisyon', text: 'Hizmet ve ürün satışları, ödeme tipleri ve günlük kasa kapanışı.' },
+      { title: 'Personel primleri', text: 'Personel bazında yapılan işlemler ve prim hesabı.' },
+      { title: 'Stok ve paket satışı', text: 'Ürün stoğu ve seanslı paket satışları; kalan seans takibi.' },
+      { title: 'Raporlar', text: 'Ciro, hizmet, personel ve müşteri raporları.' },
+      { title: 'Çoklu şube ve yetkiler', text: 'Birden fazla şube ve kullanıcı rolleriyle yetkilendirme.' },
+    ],
+    forWho: ['Kuaför ve berberler', 'Güzellik ve bakım salonları', 'Tırnak ve kirpik stüdyoları', 'Randevuyla çalışan her salon'],
+    platforms: ['Web paneli', 'Mobil uyumlu randevu sayfası', 'WhatsApp'],
+    faqs: [
+      { q: 'RandevunHazır’ı satın almadan deneyebilir miyim?', a: 'Evet. Demo salon üzerinden tüm özellikleri deneyebilirsiniz; bize WhatsApp’tan yazmanız yeterli.' },
+      { q: 'Kurulum ne kadar sürer?', a: 'Hesabınızı birlikte kuruyoruz; hizmetler ve personel tanımlandıktan sonra aynı gün online randevu almaya başlayabilirsiniz.' },
+      { q: 'Fiyatlandırma nasıl?', a: 'Tek paket ve sabit aylık fiyat; tüm özellikler dahildir. Güncel fiyat randevunhazır.com’da yer alır.' },
+    ],
+  },
+  {
+    slug: 'kurye-yonetim-sistemi',
+    name: 'Kurye Yönetim Sistemi',
+    tag: 'Kurye & teslimat',
+    text: 'Siparişleri kuryelere atayın, teslimat durumunu anlık takip edin, kurye ve teslimat raporlarını tek ekranda görün.',
+    image: 'kurye.jpg',
+    headline: 'Kurye Yönetim Sistemi: Sipariş, kurye ve teslimat tek ekranda',
+    answer:
+      'Kurye Yönetim Sistemi, Comodo Teknoloji’nin teslimat yapan işletmeler için geliştirdiği yazılımdır. Siparişler kuryelere atanır, teslimat durumu anlık izlenir, kurye ve teslimat raporları tek ekranda görülür.',
+    intro: [
+      'Telefonla ve mesajla yürütülen kurye operasyonunda hangi siparişin kimde olduğu, ne zaman teslim edildiği kolayca kaybolur. Kurye Yönetim Sistemi bu bilgiyi tek ekranda toplar.',
+      'Sistem işletmenizin iş akışına göre uyarlanır; ihtiyaçlarınızı bir demo görüşmesinde birlikte netleştiriyoruz.',
+    ],
+    specs: ['Sipariş atama', 'Anlık durum takibi', 'Kurye raporları', 'Teslimat raporları', 'Web paneli'],
+    highlights: [
+      { value: 'Tek ekran', label: 'sipariş ve kurye takibi' },
+      { value: 'Anlık', label: 'teslimat durumu' },
+      { value: 'Uyarlanabilir', label: 'iş akışınıza göre' },
+    ],
+    modules: [
+      { title: 'Sipariş atama', text: 'Gelen siparişleri uygun kuryeye atayın, atamaları tek listeden yönetin.' },
+      { title: 'Teslimat takibi', text: 'Her siparişin durumu (yolda, teslim edildi vb.) anlık olarak görünür.' },
+      { title: 'Kurye raporları', text: 'Kurye bazında teslimat sayısı ve performans raporları.' },
+      { title: 'Teslimat raporları', text: 'Günlük, haftalık ve dönemsel teslimat özetleri.' },
+    ],
+    forWho: ['Paket servis yapan restoranlar', 'Kurye firmaları', 'Teslimat yapan mağaza ve marketler'],
+    platforms: ['Web paneli'],
+    faqs: [
+      { q: 'Sistem kendi iş akışımıza uyarlanabilir mi?', a: 'Evet. Demo görüşmesinde iş akışınızı dinliyor, sistemi buna göre uyarlıyoruz.' },
+    ],
+  },
+  {
+    slug: 'comodorfid',
+    name: 'ComodoRFID',
+    tag: 'Otel envanter',
+    text: 'Otel demirbaş ve tekstilini UHF RFID ile oda oda sayın; zimmet, transfer ve kayıp raporu.',
+    image: 'comodorfid.jpg',
+    headline: 'ComodoRFID: Otel RFID envanter ve tekstil takibi',
+    answer:
+      'ComodoRFID, otellerin demirbaş ve tekstil envanterini UHF RFID etiketlerle izleyen web ve Android tabanlı envanter sistemidir. Oda oda sayım yapar, zimmet ve çamaşırhane transferlerini kaydeder, kaybolan ürünü raporlar; elle sayımın saatlerini dakikalara indirir.',
+    intro: [
+      'Otellerde havlu, nevresim ve demirbaş sayımı elle yapıldığında saatler sürer ve kayıplar ancak sezon sonunda fark edilir. ComodoRFID her ürünü bir RFID etiketle tanımlar.',
+      'Android el terminaliyle oda içi okutulduğunda eksik ve fazla ürünler anında listelenir; çamaşırhane, depo ve tedarikçi arasındaki her hareket irsaliyesiyle kayda geçer.',
+    ],
+    specs: ['UHF 865–868 MHz', 'EPC Gen2 etiket', 'Web paneli', 'Android el terminali', 'Zebra etiket yazıcı', 'Excel içe/dışa aktarım'],
+    highlights: [
+      { value: '~40 sn', label: 'bir odanın tüm okuması*' },
+      { value: '200+', label: 'etiket tek okutmada*' },
+      { value: 'Oda oda', label: 'eksik / fazla raporu' },
+    ],
+    modules: [
+      { title: 'RFID etiketli demirbaş', text: 'EPC kodu, stok kartı ve grup bilgisiyle her ürünün kimliği.' },
+      { title: 'Oda içeriği ve zimmet', text: 'Oda stok hedefi; departman ve personel zimmeti.' },
+      { title: 'Hızlı sayım', text: 'Oda, kat ve lokasyon bazında sayım; eksik ve fazla listesi.' },
+      { title: 'Transfer ve irsaliye', text: 'Çamaşırhane, depo ve tedarikçi arası transferler; cari ve irsaliye.' },
+      { title: 'Arıza ve durum takibi', text: 'Lekeli, yırtık, bozuk ürünlerin durumu ve takibi.' },
+      { title: 'Etiket yazıcı entegrasyonu', text: 'Zebra yazıcı, şablon ve etiket kodlama.' },
+    ],
+    forWho: ['Oteller ve resortlar', 'Otel zincirleri', 'Kendi çamaşırhanesi olan tesisler', 'Hastane ve klinikler', 'Yurt ve misafirhaneler'],
+    platforms: ['Web yönetim paneli', 'Android el terminali (internet beklemeden okur, RSSI ile kayıp ürün arama)'],
+    faqs: [
+      { q: 'Bir odanın sayımı ne kadar sürer?', a: 'Ürün testlerimizdeki tipik değerlere göre standart bir otel odasının tüm tekstil ve demirbaşı yaklaşık 40 saniyede okunabilir; tek okutmada 200’den fazla etiket aynı anda okunur.' },
+      { q: 'Hangi donanımlar gerekiyor?', a: 'UHF RFID etiketler, Android RFID el terminali ve etiket basmak için Zebra yazıcı. Keşifte ihtiyacı birlikte çıkarıyoruz.' },
+      { q: 'Fiyat nasıl belirlenir?', a: 'Fiyat, oda ve ürün sayısına göre işletmenize özel teklifle belirlenir.' },
+    ],
+  },
+  {
+    slug: 'hotalyze',
+    name: 'Hotalyze',
+    tag: 'Otel itibar yönetimi',
+    text: 'Google, Tripadvisor, HolidayCheck ve diğer platformlardaki yorumlar tek ekranda, tek puanla.',
+    image: 'hotalyze.jpg',
+    headline: 'Hotalyze: Otelinizin 9 platformdaki tüm yorumları tek ekranda',
+    answer:
+      'Hotalyze, otelin Google, Tripadvisor, HolidayCheck, Expedia, Agoda, OtelPuan, TopHotels, Zoover ve Check24’teki yorumlarını otomatik toplayan ve puanları tek 10’luk ölçekte birleştiren online itibar analiz platformudur. Yorumlar olumlu, nötr ve olumsuz olarak sınıflanır; dönemler karşılaştırılır.',
+    intro: [
+      'Her platform farklı ölçek kullanır: Google 5, HolidayCheck 6, Expedia 10 üzerinden puanlar. Bu yüzden otelin genel itibarını tek bakışta görmek zordur.',
+      'Hotalyze tüm puanları ortak 10’luk ölçeğe çevirir; 7,5 ve üzeri olumlu, 5 ve altı olumsuz, arası nötr kabul edilir. Böylece tüm platformlar aynı eşikle değerlendirilir.',
+    ],
+    specs: ['9 yorum platformu', 'Ortak 10’luk ölçek', 'Otomatik duygu sınıflaması', 'Çoklu otel', '3 seviyeli yetki', 'Dönem karşılaştırma'],
+    highlights: [
+      { value: '9', label: 'yorum platformu' },
+      { value: '10’luk', label: 'ortak puan ölçeği' },
+      { value: 'Birkaç gün', label: 'içinde ilk rapor' },
+    ],
+    modules: [
+      { title: 'Konsolide itibar özeti', text: 'Tüm platformların birleşik puanı ve dağılımı tek ekranda.' },
+      { title: 'Platform detay raporları', text: 'Her platform için puan, yorum sayısı ve eğilim.' },
+      { title: 'Yorum takibi', text: 'Yeni yorumlar, olumlu / nötr / olumsuz sınıflamasıyla listelenir.' },
+      { title: 'Dönem karşılaştırma', text: 'İki dönemin puan ve yorum performansını karşılaştırın.' },
+      { title: 'Ekip ve yetki', text: 'Üç seviyeli yetki ile ekip üyeleri kendi görmesi gerekeni görür.' },
+      { title: 'Modüler paketler', text: 'İhtiyacınız olan modüllerle abonelik.' },
+    ],
+    forWho: ['Oteller ve resortlar', 'Otel zincirleri ve yönetim şirketleri', 'Misafir ilişkileri ekipleri', 'Otel satış ve pazarlama ekipleri'],
+    platforms: ['Web paneli'],
+    faqs: [
+      { q: 'Hangi platformlar destekleniyor?', a: 'Google, Tripadvisor, HolidayCheck, Expedia, Agoda, OtelPuan, TopHotels, Zoover ve Check24.' },
+      { q: 'Farklı ölçekler nasıl birleştiriliyor?', a: 'Tüm puanlar ortak 10’luk ölçeğe çevrilir; 7,5 ve üzeri olumlu, 5 ve altı olumsuz, arası nötr sayılır.' },
+      { q: 'İlk rapor ne zaman hazır olur?', a: 'Otel bilgileriniz tanımlandıktan sonra ilk raporunuz birkaç gün içinde hazır olur.' },
+    ],
+  },
+  {
+    slug: 'suru-yonetim-sistemi',
+    name: 'Sürü Yönetim Sistemi',
+    tag: 'Hayvancılık',
+    text: 'Hayvan kartı, aşı, tohumlama, süt ve kantar takibi; web, mobil ve RFID küpe.',
+    image: 'suru.jpg',
+    headline: 'Sürü Yönetim Sistemi: RFID, kantar ve mobil uygulamayla sürünüz tek ekranda',
+    answer:
+      'Sürü Yönetim Sistemi, büyükbaş işletmelerinin hayvan kartından sağlık kayıtlarına, tohumlamadan süt verimine, kantardan ilaç stoğuna kadar tüm süreçlerini tek platformda toplayan yazılımdır. Web paneli, iOS/Android uygulaması, RFID el terminali ve kantar istasyonu aynı veri tabanıyla çalışır.',
+    intro: [
+      'Defterde, Excel’de ve farklı programlarda tutulan sürü kayıtları; aşı tarihlerinin kaçmasına, süt ve tartım verisinin kaybolmasına yol açar.',
+      'Sürü Yönetim Sistemi’nde dört platform tek merkezi sunucu ve tek veri tabanı kullanır. RFID küpe okunduğunda hayvanın kartı açılır, kantarda tartım çevrimdışı da kaydedilir.',
+    ],
+    specs: ['Web paneli', 'iOS & Android', 'UHF RFID el terminali', 'Kantar istasyonu', '12+ entegre modül', 'Çevrimdışı kantar'],
+    highlights: [
+      { value: '12+', label: 'entegre modül' },
+      { value: '4', label: 'platform, tek veri tabanı' },
+      { value: 'RFID', label: 'küpe ile hızlı kayıt' },
+    ],
+    modules: [
+      { title: 'Hayvan kartı', text: 'Kimlik, soy, grup ve tüm geçmiş tek kartta.' },
+      { title: 'Sağlık & tedavi', text: 'Hastalık, tedavi ve ilaç kayıtları.' },
+      { title: 'Aşı takibi', text: 'Aşı takvimi ve yaklaşan aşı uyarıları.' },
+      { title: 'Üreme yönetimi', text: 'Tohumlama, gebelik ve doğum takibi.' },
+      { title: 'Süt üretimi', text: 'Hayvan ve grup bazında süt verimi.' },
+      { title: 'Tartım & gelişim', text: 'Kantar entegrasyonuyla tartım ve gelişim grafikleri.' },
+      { title: 'Stok & depo', text: 'Yem ve ilaç stoğu.' },
+      { title: 'Uyarı, rapor ve toplu işlem', text: 'Bildirimler, raporlar, grafikler ve toplu işlemler; ayrıca sürüden çıkış ve buzağı besleme modülleri.' },
+    ],
+    forWho: ['Süt sığırcılığı işletmeleri', 'Besi çiftlikleri', 'Kooperatifler ve üretici birlikleri', 'Veteriner hekimler', 'Tarım yatırımcıları'],
+    platforms: ['Web paneli', 'iOS ve Android uygulaması', 'RFID el terminali', 'Windows kantar istasyonu'],
+    faqs: [
+      { q: 'Resmî hayvan kayıt sisteminin yerine geçer mi?', a: 'Hayır. Sürü Yönetim Sistemi işletmenin kendi yönetim aracıdır; resmî kayıt yükümlülükleri ayrıca devam eder.' },
+      { q: 'İnternet olmadan çalışır mı?', a: 'Kantar istasyonu çevrimdışı tartım kaydedebilir; bağlantı geldiğinde veriler merkeze aktarılır.' },
+      { q: 'Sistem nerede çalışır?', a: 'Bulutta veya işletmenizin kendi sunucusunda kurulabilir.' },
+    ],
+  },
+  {
+    slug: 'hks-paneli',
+    name: 'HKS Paneli',
+    tag: 'Hal Kayıt Sistemi',
+    text: 'HKS satış, alış ve sevk bildirimleri tek panelden; künye bazlı stok, toplu Excel.',
+    image: 'hks.jpg',
+    headline: 'HKS Yönetim Paneli: Hal Kayıt Sistemi bildirimleri tek panelden',
+    answer:
+      'HKS Yönetim Paneli, sebze-meyve halindeki alım, satış ve sevk işlemlerini Ticaret Bakanlığı’nın resmî Hal Kayıt Sistemi’ne (HKS) bildiren, birden fazla firmanın aynı anda kullanabildiği web tabanlı yönetim platformudur. Künye bazlı stok, satış, sevk, raporlama ve muhasebe/ERP aktarımı tek ekrandadır.',
+    intro: [
+      'HKS bildirimlerini tek tek elle girmek hem zaman alır hem de hata riskini artırır. HKS Paneli resmî web servisleriyle doğrudan çalışır.',
+      'Satışları sepetle veya Excel şablonuyla toplu bildirin; künye bazlı stok otomatik güncellensin, faturalar Logo, Netsis ve Mikro’ya aktarılsın.',
+    ],
+    specs: ['HKS resmî web servisleri', 'Çok firmalı', 'Excel ile toplu bildirim', 'Künye bazlı stok', 'Logo · Netsis · Mikro', 'Mobil uyumlu'],
+    highlights: [
+      { value: 'Sınırsız', label: 'firma, tek kurulum' },
+      { value: 'Toplu', label: 'Excel ile bildirim' },
+      { value: '3 ERP', label: 'Logo, Netsis, Mikro' },
+    ],
+    modules: [
+      { title: 'HKS bağlantısı', text: 'Ticaret Bakanlığı HKS resmî web servisleriyle bildirim.' },
+      { title: 'Üreticiler & alıcılar', text: 'Cari kartlar ve sık kullanılan kayıtlar.' },
+      { title: 'Gelen bildirimler', text: 'Size yapılan bildirimler ve künye bazlı stok girişi.' },
+      { title: 'Satış & sevk', text: 'Sepetli satış ve Excel şablonuyla toplu bildirim.' },
+      { title: 'Fatura & ERP', text: 'e-Fatura / e-İrsaliye ve Logo, Netsis, Mikro aktarımı.' },
+      { title: 'Aktivite kaydı ve firma özeti', text: 'Kim, ne zaman, hangi işlemi yaptı; firma bazında özet.' },
+    ],
+    forWho: ['Hal komisyoncuları', 'Sebze-meyve tüccarları', 'Üretici birlikleri ve kooperatifler', 'Market ve zincir tedarikçileri', 'Muhasebe büroları'],
+    platforms: ['Web tabanlı panel (mobil uyumlu)'],
+    faqs: [
+      { q: 'Birden fazla firmayı tek hesaptan yönetebilir miyim?', a: 'Evet. Platform çok firmalıdır; tek kurulumda sınırsız firma, firma yöneticisi ve kullanıcı rolleriyle çalışır.' },
+      { q: 'Hangi muhasebe programlarıyla çalışır?', a: 'Logo Tiger / Go, Netsis ve Mikro’ya aktarım yapılır.' },
+      { q: 'Fiyat nasıl belirlenir?', a: 'Firma ve kullanıcı sayısına göre teklif veriyoruz. Bildirim yükümlülüklerinizi HKS duyurularından ve mali müşavirinizden doğrulamanızı öneririz.' },
+    ],
+  },
 ]
 
 export interface Project {
