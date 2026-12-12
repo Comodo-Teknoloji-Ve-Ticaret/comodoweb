@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   MonitorSmartphone, LayoutDashboard, Wrench, Lightbulb, ScanEye, ShieldHalf, ExternalLink, Phone, MessageCircle, Menu, X, ArrowRight, MapPin, Mail, Clock, ChevronRight, Plus,
 } from 'lucide-react'
-import { company, services, waLink, type IconName, type Product, type Project } from '../data/site'
+import { company, services, slugify, waLink, type IconName, type Product, type Project } from '../data/site'
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`
 
@@ -28,20 +28,34 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const { pathname } = useLocation()
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8)
+    let last = window.scrollY
+    let raf = 0
+    const on = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY
+        setScrolled(y > 24)
+        // Aşağı kaydırırken menü gizlenir, yukarı kaydırınca geri gelir
+        if (Math.abs(y - last) > 6) { setHidden(y > last && y > 480); last = y }
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        document.documentElement.style.setProperty('--scroll-p', String(max > 0 ? Math.min(y / max, 1) : 0))
+      })
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
   }, [])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
   }, [open])
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${scrolled && !open ? ' is-scrolled' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
+      <span className="scroll-progress" aria-hidden="true" />
       <a href="#main" className="skip-link">İçeriğe geç</a>
       <div className="container header-inner">
         <Link to="/" className="brand" aria-label="Comodo Teknoloji ana sayfa">
@@ -208,7 +222,7 @@ export function ProjectCard({ p, as: H = 'h3' }: { p: Project; as?: 'h2' | 'h3' 
 
 export function ProductCard({ p, as: H = 'h3' }: { p: Product; as?: 'h2' | 'h3' }) {
   return (
-    <article className="product-card reveal">
+    <article id={slugify(p.name)} className="product-card reveal">
       <img className="product-card-bg" src={asset(`img/urunler/${p.image}`)} alt="" width="1200" height="800" loading="lazy" />
       <span className="tag">{p.tag}</span>
       <div className="product-card-body">

@@ -1,37 +1,80 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowRight, Check, ShieldCheck, FileText, Clock4, KeyRound, Phone, Mail, MapPin, Clock, Star, Users, Zap, Building2,
 } from 'lucide-react'
 import {
-  company, services, products, projects, brands, process, homeFaqs, stats, waLink,
+  company, services, products, projects, brands, process, homeFaqs, stats, waLink, slugify,
 } from '../data/site'
 import { asset, Breadcrumb, CtaBand, Faq, ProductCard, ProjectCard, ServiceCard, ServiceIcon, WhatsAppIcon } from '../components/ui'
 
+/* ───────────── Hero yardımcıları ───────────── */
+const heroWords = ['web sitesi', 'ERP yazılımı', 'BT desteği', 'güvenlik kamerası', 'network altyapısı', 'BT danışmanlığı']
+
+/** Hero'da sırayla değişen hizmet adı (hareket azaltma tercihinde sabit kalır) */
+function HeroWord() {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setI((x) => (x + 1) % heroWords.length), 2200)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <span className="hero-word">
+      <span key={i} aria-hidden="true">{heroWords[i]}</span>
+      <span className="sr-only">web sitesi, yazılım, BT destek, güvenlik kamerası veya network</span>
+    </span>
+  )
+}
+
+/** Bölüm kaydırıldıkça 0→1 arası --hp değişkenini yazar; CSS bununla ekranı düzleştirir */
+function useScrollProgress(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const on = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const range = Math.max(el.offsetHeight * 0.55, 1)
+        el.style.setProperty('--hp', String(Math.min(Math.max(window.scrollY / range, 0), 1)))
+      })
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
+  }, [ref])
+}
+
 /* ───────────── Ana sayfa ───────────── */
 export function Home() {
+  const heroRef = useRef<HTMLElement>(null)
+  useScrollProgress(heroRef)
   return (
     <>
-      <section className="hero">
+      <section className="hero" ref={heroRef}>
         <div className="hero-bg" aria-hidden="true" />
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="dot" />Antalya · Yazılım & Teknoloji</p>
-            <h1>İşletmenizin teknolojisi, <span className="hl">tek ekipten.</span></h1>
-            <p className="lead">
-              Web sitesinden ERP’ye, BT desteğinden güvenlik kamerasına. Ne lazımsa söyleyin; keşfi, kurulumu ve sonrasını biz üstlenelim.
-            </p>
-            <div className="hero-actions">
-              <Link to="/iletisim" className="btn btn-accent btn-lg">Ücretsiz Keşif İste <ArrowRight size={20} aria-hidden="true" /></Link>
-              <a href={waLink()} className="btn btn-ghost btn-lg" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp’tan Yaz</a>
-            </div>
-            <ul className="hero-points">
-              <li><Check size={18} aria-hidden="true" />24 saatte yazılı teklif</li>
-              <li><Check size={18} aria-hidden="true" />Antalya’da yerinde destek</li>
-              <li><Check size={18} aria-hidden="true" />Şifreler ve dokümanlar sizde</li>
-            </ul>
+        <div className="container hero-center">
+          <p className="eyebrow"><span className="dot" />Antalya · Yazılım & Teknoloji</p>
+          <h1>İşletmenizin teknolojisi, <span className="hl">tek ekipten.</span></h1>
+          <p className="hero-rotator">Bugün size lazım olan <HeroWord /></p>
+          <p className="lead">
+            Web sitesinden ERP’ye, BT desteğinden güvenlik kamerasına. Ne lazımsa söyleyin; keşfi, kurulumu ve sonrasını biz üstlenelim.
+          </p>
+          <div className="hero-actions">
+            <Link to="/iletisim" className="btn btn-accent btn-lg">Ücretsiz Keşif İste <ArrowRight size={20} aria-hidden="true" /></Link>
+            <a href={waLink()} className="btn btn-ghost btn-lg" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp’tan Yaz</a>
           </div>
-          <div className="hero-visual">
+          <nav className="hero-quick" aria-label="Hizmetlere hızlı erişim">
+            {services.map((sv) => (
+              <Link key={sv.slug} to={`/hizmetler/${sv.slug}`}><ServiceIcon name={sv.icon} size={18} />{sv.title}</Link>
+            ))}
+          </nav>
+        </div>
+        <div className="container hero-stage">
+          <div className="hero-screen">
+            <div className="screen-bar" aria-hidden="true"><i /><i /><i /><span>comodoteknoloji.com</span></div>
             <img src={asset('img/hero.jpg')} alt="Comodo Teknoloji ekibi bir müşteri projesi üzerinde çalışıyor" width="1400" height="933" fetchPriority="high" />
             <div className="glass-card glass-a">
               <ShieldCheck size={22} aria-hidden="true" />
@@ -40,6 +83,10 @@ export function Home() {
             <div className="glass-card glass-b">
               <Star size={22} aria-hidden="true" />
               <div><strong>200+</strong><span>tamamlanan proje</span></div>
+            </div>
+            <div className="glass-card glass-c">
+              <Check size={22} aria-hidden="true" />
+              <div><strong>24 saat</strong><span>içinde yazılı teklif</span></div>
             </div>
           </div>
         </div>
@@ -343,7 +390,12 @@ export function Projects() {
         <div className="container">
           <h2 className="h2">Yazılım projeleri</h2>
           <div className="chips">
-            {[...products.map((p) => p.name), 'Uzaktan Elektrik Sayacı Okuma', 'Enerji ve Karbon Ayak İzi', 'Müşteri Anket Sistemi'].map((n) => <span key={n}>{n}</span>)}
+            {products.map((p) => (
+              <Link key={p.name} to={`/urunler#${slugify(p.name)}`}>{p.name}<ArrowRight size={16} aria-hidden="true" /></Link>
+            ))}
+            {['Uzaktan Elektrik Sayacı Okuma', 'Enerji ve Karbon Ayak İzi', 'Müşteri Anket Sistemi'].map((n) => (
+              <Link key={n} to="/hizmetler/yazilim-erp">{n}<ArrowRight size={16} aria-hidden="true" /></Link>
+            ))}
           </div>
         </div>
       </section>

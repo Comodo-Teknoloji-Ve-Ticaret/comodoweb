@@ -6,7 +6,7 @@ import { headTags, metaFor } from './seo'
 
 /** Sayfa değişiminde <head> etiketlerini (title, description, canonical, JSON-LD) günceller */
 function HeadSync() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
     const m = metaFor(pathname)
     document.title = m.title
@@ -17,8 +17,14 @@ function HeadSync() {
       el.setAttribute('data-seo', '')
       document.head.appendChild(el)
     })
-    window.scrollTo(0, 0)
-  }, [pathname])
+    // #ürün bağlantısıyla gelindiyse ilgili karta kaydır ve kısa süre vurgula
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    if (!target) { window.scrollTo(0, 0); return }
+    target.classList.add('in', 'is-target')
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }))
+    const t = setTimeout(() => target.classList.remove('is-target'), 2400)
+    return () => clearTimeout(t)
+  }, [pathname, hash])
   return null
 }
 

@@ -499,3 +499,9 @@ export const homeFaqs = [
   { q: 'Kurulumdan sonra destek veriyor musunuz?', a: 'Evet. Tek seferlik kurulum da yapıyoruz, aylık bakım anlaşmasıyla (SLA) 7/24 izleme ve destek de veriyoruz.' },
   { q: 'Keşif ücretli mi?', a: 'Hayır, ilk görüşme ve keşif ücretsizdir.' },
 ]
+
+/** "RandevunHazır" → "randevunhazir": ürün kartlarının sayfa içi bağlantı kimliği */
+export const slugify = (s: string) =>
+  s.toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
