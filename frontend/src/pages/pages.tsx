@@ -96,7 +96,7 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-bg" aria-hidden="true" />
+        <div className="hero-bg" aria-hidden="true"><i className="aurora a1" /><i className="aurora a2" /><i className="aurora a3" /></div>
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="hero-badge"><span className="dot" />Antalya merkezli yazılım & teknoloji firması</p>
@@ -134,6 +134,21 @@ export function Home() {
             <Link key={sv.slug} to={`/hizmetler/${sv.slug}`}><ServiceIcon name={sv.icon} size={20} /><span>{sv.title}</span><ArrowRight size={16} aria-hidden="true" /></Link>
           ))}
         </nav>
+      </section>
+
+      <section className="section section-dark home-products">
+        <div className="container">
+          <div className="section-head row">
+            <div>
+            <p className="eyebrow eyebrow-light">Kendi yazılımlarımız</p>
+              <h2 className="h2">Sahada test edilmiş, hazır ürünler.</h2>
+            </div>
+            <Link to="/urunler" className="link-arrow link-light">Tüm ürünler <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className="product-grid">
+            {products.map((p) => <ProductCard key={p.name} p={p} />)}
+          </div>
+        </div>
       </section>
 
       <ServiceStory />
@@ -179,18 +194,6 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section section-dark">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow eyebrow-light">Kendi yazılımlarımız</p>
-            <h2 className="h2">Sahada test edilmiş, hazır ürünler.</h2>
-          </div>
-          <div className="product-grid">
-            {products.map((p) => <ProductCard key={p.name} p={p} />)}
-          </div>
-          <Link to="/urunler" className="link-arrow link-light">Ürünleri incele <ArrowRight size={16} aria-hidden="true" /></Link>
-        </div>
-      </section>
 
       <section className="section">
         <div className="container">
@@ -231,16 +234,19 @@ export function ServicesIndex() {
     <>
       <PageHero title="Hizmetlerimiz" text="Bir yazılım firmasıyız; ama işletmenizin ihtiyacı olan tüm teknolojiyi de kuruyoruz. Size uyan başlığı seçin." crumbs={[['Hizmetler']]} />
       <section className="section">
-        <div className="container service-list">
-          {services.map((s) => (
-            <Link key={s.slug} to={`/hizmetler/${s.slug}`} className="service-row reveal">
-              <img src={asset(`img/${s.image}`)} alt="" width="1400" height="933" loading="lazy" />
-              <div>
-                <span className="service-icon"><ServiceIcon name={s.icon} /></span>
+        <div className="container svc-grid">
+          {services.map((s, i) => (
+            <Link key={s.slug} to={`/hizmetler/${s.slug}`} className="svc-card reveal">
+              <div className="svc-media">
+                <img src={asset(`img/${s.image}`)} alt="" width="1400" height="933" loading={i < 3 ? 'eager' : 'lazy'} />
+                <span className="svc-no">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="svc-body">
+                <span className="service-icon svc-icon"><ServiceIcon name={s.icon} /></span>
                 <h2>{s.title}</h2>
                 <p>{s.short}</p>
-                <ul>{s.includes.slice(0, 4).map((i) => <li key={i.title}><Check size={16} aria-hidden="true" />{i.title}</li>)}</ul>
-                <span className="service-more">Detaylar <ArrowRight size={16} aria-hidden="true" /></span>
+                <ul>{s.includes.slice(0, 4).map((x) => <li key={x.title}><Check size={16} aria-hidden="true" />{x.title}</li>)}</ul>
+                <span className="svc-more">Detayları incele <ArrowRight size={16} aria-hidden="true" /></span>
               </div>
             </Link>
           ))}
