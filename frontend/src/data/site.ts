@@ -464,6 +464,16 @@ export interface Product {
   forWho: string[]
   platforms: string[]
   faqs: { q: string; a: string }[]
+  /** Ürün ekranları: gerçek ekran görüntüsü (real) ya da örnek verilerle temsili arayüz */
+  shots: Shot[]
+}
+
+export interface Shot {
+  image: string
+  title: string
+  text: string
+  points: string[]
+  phone?: boolean
 }
 
 export const products: Product[] = [
@@ -500,6 +510,13 @@ export const products: Product[] = [
     ],
     forWho: ['Kuaför ve berberler', 'Güzellik ve bakım salonları', 'Tırnak ve kirpik stüdyoları', 'Randevuyla çalışan her salon'],
     platforms: ['Web paneli', 'Mobil uyumlu randevu sayfası', 'WhatsApp'],
+    shots: [
+      { image: 'rh-takvim.webp', title: 'Personel bazlı randevu takvimi', text: 'Her personelin günü yan yana görünür. Randevuyu sürükleyerek taşır, kenarından çekerek uzatırsınız; online gelen randevular ayrıca işaretlenir.', points: ['Gün ve hafta görünümü', 'Beklenen ciro ve doluluk anlık', 'Onay bekleyen online randevular'] },
+      { image: 'rh-mobil.webp', phone: true, title: 'Müşterinin gördüğü randevu sayfası', text: 'Salonunuza özel bağlantıdan müşteri şubeyi, hizmeti, personeli ve saati seçer; uygulama indirmeden telefondan randevu alır.', points: ['5 adımda randevu', 'Fiyat ve süre baştan görünür', '“Fark etmez” ile en uygun uzman'] },
+      { image: 'rh-musteriler.webp', title: 'Müşteri kartı ve segmentler', text: 'Ziyaret sayısı, harcama, bakiye ve sıradaki randevu tek listede. VIP, borçlu, doğum günü ve uzun süredir gelmeyen müşterileri tek tıkla ayırın.', points: ['Gelmeme (no-show) takibi', 'Veresiye / bakiye', 'CSV dışa aktarım'] },
+      { image: 'rh-raporlar.webp', title: 'Ciro ve performans raporları', text: 'Günlük ciro, ödeme yöntemleri, doluluk, gelmeme oranı ve en çok kazandıran hizmetler; şube bazında filtrelenir.', points: ['Bugün, 7 gün, 30 gün, ay', 'Şube karşılaştırma', 'En çok kazandıran hizmet ve ürünler'] },
+      { image: 'rh-stok.webp', title: 'Stok ve kritik seviye uyarısı', text: 'Satış ve salon kullanımı ürünleri marka ve kategoriye göre izlenir; azalan ürünler otomatik uyarı verir.', points: ['Excel’den toplu ürün aktarımı', 'Kritik seviye uyarısı', 'Stok değeri (alış)'] },
+    ],
     faqs: [
       { q: 'RandevunHazır’ı satın almadan deneyebilir miyim?', a: 'Evet. Demo salon üzerinden tüm özellikleri deneyebilirsiniz; bize WhatsApp’tan yazmanız yeterli.' },
       { q: 'Kurulum ne kadar sürer?', a: 'Hesabınızı birlikte kuruyoruz; hizmetler ve personel tanımlandıktan sonra aynı gün online randevu almaya başlayabilirsiniz.' },
@@ -533,6 +550,11 @@ export const products: Product[] = [
     ],
     forWho: ['Paket servis yapan restoranlar', 'Kurye firmaları', 'Teslimat yapan mağaza ve marketler'],
     platforms: ['Web paneli'],
+    shots: [
+      { image: 'kurye-operasyon.webp', title: 'Canlı operasyon panosu', text: 'Siparişler bekleyen, yolda ve teslim edildi sütunlarında akar. Hangi siparişin hangi kuryede olduğunu ve kaç dakikadır yolda olduğunu tek bakışta görürsünüz.', points: ['Sipariş atama', 'Anlık durum', 'Ortalama teslim süresi'] },
+      { image: 'kurye-mobil.webp', phone: true, title: 'Kurye ekranı', text: 'Kurye aktif teslimatın adresini, ödeme bilgisini ve tahmini varışı telefonundan görür; teslim ettiğinde tek dokunuşla işaretler.', points: ['Adres ve not', 'Kapıda ödeme bilgisi', 'Tek dokunuşla teslim'] },
+      { image: 'kurye-rapor.webp', title: 'Kurye ve teslimat raporları', text: 'Günlük teslimat sayısı, zamanında teslim oranı ve kurye bazında performans; Excel’e aktarılabilir.', points: ['Kurye performansı', 'Zamanında teslim oranı', 'Dönemsel karşılaştırma'] },
+    ],
     faqs: [
       { q: 'Sistem kendi iş akışımıza uyarlanabilir mi?', a: 'Evet. Demo görüşmesinde iş akışınızı dinliyor, sistemi buna göre uyarlıyoruz.' },
     ],
@@ -566,6 +588,11 @@ export const products: Product[] = [
     ],
     forWho: ['Oteller ve resortlar', 'Otel zincirleri', 'Kendi çamaşırhanesi olan tesisler', 'Hastane ve klinikler', 'Yurt ve misafirhaneler'],
     platforms: ['Web yönetim paneli', 'Android el terminali (internet beklemeden okur, RSSI ile kayıp ürün arama)'],
+    shots: [
+      { image: 'rfid-sayim.webp', title: 'Kat kat, oda oda sayım', text: 'El terminaliyle okunan her oda haritada renklenir: tam, eksik ya da fazla. Eksik ürünün EPC kodu ve en son görüldüğü yer listelenir.', points: ['Oda bazında eksik / fazla', 'EPC ile ürün kimliği', 'Son görüldüğü lokasyon'] },
+      { image: 'rfid-mobil.webp', phone: true, title: 'Android el terminali', text: 'Oda içinde tek okutmada yüzlerce etiket okunur; hedef ile okunan karşılaştırılır. Kayıp ürün, sinyal gücüyle (RSSI) yaklaşarak bulunur.', points: ['İnternet beklemeden okuma', 'Hedef / okunan karşılaştırması', 'RSSI ile kayıp ürün arama'] },
+      { image: 'rfid-transfer.webp', title: 'Transfer ve irsaliye', text: 'Kat ofisi, çamaşırhane, depo ve tedarikçi arasındaki her hareket irsaliyesiyle kaydedilir; dönüşü bekleyen ürün sayısı anlık görünür.', points: ['Çamaşırhane döngüsü', 'Hasarlı iade', 'Excel’e aktarım'] },
+    ],
     faqs: [
       { q: 'Bir odanın sayımı ne kadar sürer?', a: 'Ürün testlerimizdeki tipik değerlere göre standart bir otel odasının tüm tekstil ve demirbaşı yaklaşık 40 saniyede okunabilir; tek okutmada 200’den fazla etiket aynı anda okunur.' },
       { q: 'Hangi donanımlar gerekiyor?', a: 'UHF RFID etiketler, Android RFID el terminali ve etiket basmak için Zebra yazıcı. Keşifte ihtiyacı birlikte çıkarıyoruz.' },
@@ -601,6 +628,11 @@ export const products: Product[] = [
     ],
     forWho: ['Oteller ve resortlar', 'Otel zincirleri ve yönetim şirketleri', 'Misafir ilişkileri ekipleri', 'Otel satış ve pazarlama ekipleri'],
     platforms: ['Web paneli'],
+    shots: [
+      { image: 'hotalyze-ozet.webp', title: 'Tek ekranda konsolide itibar', text: '9 platformun puanı ortak 10’luk ölçeğe çevrilir; otelin genel puanı ve olumlu / nötr / olumsuz dağılımı tek ekranda görünür.', points: ['9 platform', 'Ortak 10’luk ölçek', 'Duygu dağılımı'] },
+      { image: 'hotalyze-yorum.webp', title: 'Yorum takibi', text: 'Tüm platformlardan gelen yorumlar tek listede, orijinal puanı ve 10’luk karşılığıyla. En çok geçen konular hangi alanda iyileşme gerektiğini gösterir.', points: ['Olumlu / nötr / olumsuz filtre', 'Konu bazlı analiz', 'Haftalık özet'] },
+      { image: 'hotalyze-donem.webp', title: 'Dönem karşılaştırma', text: 'Bu sezonu geçen sezonla karşılaştırın: puan, yorum sayısı ve olumlu oranındaki değişim tek grafikte.', points: ['İki dönem yan yana', 'Aylık eğilim', 'Değişim yüzdeleri'] },
+    ],
     faqs: [
       { q: 'Hangi platformlar destekleniyor?', a: 'Google, Tripadvisor, HolidayCheck, Expedia, Agoda, OtelPuan, TopHotels, Zoover ve Check24.' },
       { q: 'Farklı ölçekler nasıl birleştiriliyor?', a: 'Tüm puanlar ortak 10’luk ölçeğe çevrilir; 7,5 ve üzeri olumlu, 5 ve altı olumsuz, arası nötr sayılır.' },
@@ -638,6 +670,11 @@ export const products: Product[] = [
     ],
     forWho: ['Süt sığırcılığı işletmeleri', 'Besi çiftlikleri', 'Kooperatifler ve üretici birlikleri', 'Veteriner hekimler', 'Tarım yatırımcıları'],
     platforms: ['Web paneli', 'iOS ve Android uygulaması', 'RFID el terminali', 'Windows kantar istasyonu'],
+    shots: [
+      { image: 'suru-hayvan.webp', title: 'Hayvan kartı', text: 'Küpe numarasıyla açılan kartta hayvanın süt verimi, tartımı, üreme durumu, aşı takvimi ve tüm geçmişi bir arada.', points: ['Süt verimi grafiği', 'Sağlık ve aşı geçmişi', 'Üreme durumu'] },
+      { image: 'suru-mobil.webp', phone: true, title: 'Mobil uygulama ve RFID', text: 'RFID küpe okutulduğunda hayvanın kartı telefonda açılır; aşı, tartım, tohumlama ve tedavi kaydı ahırda, anında girilir.', points: ['Küpe okutunca kart açılır', 'Hızlı kayıt butonları', 'Yaklaşan işlemler'] },
+      { image: 'suru-pano.webp', title: 'Çiftlik panosu ve uyarılar', text: 'Toplam hayvan, sağmal sayısı, günlük süt ve bugünün uyarıları ilk ekranda: yaklaşan aşılar, gebelik kontrolleri, kritik stok.', points: ['Haftalık süt üretimi', 'Aşı ve doğum uyarıları', 'Toplu işlemler'] },
+    ],
     faqs: [
       { q: 'Resmî hayvan kayıt sisteminin yerine geçer mi?', a: 'Hayır. Sürü Yönetim Sistemi işletmenin kendi yönetim aracıdır; resmî kayıt yükümlülükleri ayrıca devam eder.' },
       { q: 'İnternet olmadan çalışır mı?', a: 'Kantar istasyonu çevrimdışı tartım kaydedebilir; bağlantı geldiğinde veriler merkeze aktarılır.' },
@@ -673,6 +710,11 @@ export const products: Product[] = [
     ],
     forWho: ['Hal komisyoncuları', 'Sebze-meyve tüccarları', 'Üretici birlikleri ve kooperatifler', 'Market ve zincir tedarikçileri', 'Muhasebe büroları'],
     platforms: ['Web tabanlı panel (mobil uyumlu)'],
+    shots: [
+      { image: 'hks-satis.webp', title: 'Sepetle satış ve sevk bildirimi', text: 'Künyeleri sepete ekleyin, alıcıyı seçin ve tek tuşla HKS’ye bildirin. Stok ve sicil kontrolleri gönderimden önce yapılır, fatura ERP’ye aktarılır.', points: ['Künye ve sicil kontrolü', 'Excel şablonuyla toplu bildirim', 'Logo, Netsis, Mikro aktarımı'] },
+      { image: 'hks-stok.webp', title: 'Künye bazlı stok', text: 'Gelen bildirimlerle stok otomatik oluşur; her künyede gelen, satılan ve kalan miktar görünür.', points: ['Açık künye takibi', 'Kalan miktar', 'Excel’e aktarım'] },
+      { image: 'hks-gelen.webp', title: 'Gelen bildirimler', text: 'Üreticilerden ve kooperatiflerden size yapılan bildirimler durumlarıyla listelenir; miktar farkları işaretlenir.', points: ['Stoğa alındı / kontrol bekliyor', 'Miktar farkı uyarısı', 'Haftalık giriş grafiği'] },
+    ],
     faqs: [
       { q: 'Birden fazla firmayı tek hesaptan yönetebilir miyim?', a: 'Evet. Platform çok firmalıdır; tek kurulumda sınırsız firma, firma yöneticisi ve kullanıcı rolleriyle çalışır.' },
       { q: 'Hangi muhasebe programlarıyla çalışır?', a: 'Logo Tiger / Go, Netsis ve Mikro’ya aktarım yapılır.' },

@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   MonitorSmartphone, LayoutDashboard, Wrench, Lightbulb, ScanEye, ShieldHalf, ExternalLink, Phone, MessageCircle, Menu, X, ArrowRight, MapPin, Mail, Clock, ChevronRight, Plus,
 } from 'lucide-react'
-import { company, services, waLink, type IconName, type Product, type Project } from '../data/site'
+import { company, services, waLink, type IconName, type Product, type Project, type Shot } from '../data/site'
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`
 
@@ -235,5 +235,18 @@ export function ProductCard({ p, as: H = 'h3' }: { p: Product; as?: 'h2' | 'h3' 
         </div>
       </div>
     </article>
+  )
+}
+
+/** Ürün ekranını tarayıcı ya da telefon çerçevesi içinde gösterir */
+export function Screen({ shot, product, eager = false }: { shot: Shot; product: string; eager?: boolean }) {
+  const alt = `${product} – ${shot.title} ekranı`
+  const img = <img src={asset(`img/urunler/ekran/${shot.image}`)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  if (shot.phone) return <div className="device-phone">{img}</div>
+  return (
+    <div className="device-browser">
+      <div className="device-bar" aria-hidden="true"><i /><i /><i /></div>
+      {img}
+    </div>
   )
 }

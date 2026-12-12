@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comodo ürün ekranları (temsili)</title>
+<!-- Ürün sayfalarındaki temsili arayüz görselleri bu dosyadan üretilir: node tools/mockups/render.cjs -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; background: #f4f6fa; -webkit-font-smoothing: antialiased; }
+  .app { display: grid; grid-template-columns: 236px 1fr; height: 100vh; }
+  .side { background: #0b1220; color: #cbd5e1; padding: 22px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 17px; margin: 0 6px 22px; }
+  .logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--c); display: grid; place-items: center; font-style: normal; color: #fff; font-size: 16px; }
+  .logo small { display: block; font-weight: 500; font-size: 11px; color: #64748b; }
+  .nav { padding: 10px 12px; border-radius: 10px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+  .nav b { width: 8px; height: 8px; border-radius: 3px; background: #334155; }
+  .nav.on { background: rgb(255 255 255 / .08); color: #fff; }
+  .nav.on b { background: var(--c); }
+  .side .foot { margin-top: auto; display: flex; gap: 10px; align-items: center; padding: 10px; border-top: 1px solid #1e293b; }
+  .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--c); flex: none; }
+  .main { overflow: hidden; display: flex; flex-direction: column; }
+  .top { height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 28px; background: #fff; border-bottom: 1px solid #e5e9f0; }
+  .search { flex: 1; max-width: 420px; height: 38px; border-radius: 10px; background: #f1f4f9; display: flex; align-items: center; padding: 0 14px; color: #94a3b8; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eef2f7; color: #334155; white-space: nowrap; }
+  .chip.g { background: #dcfce7; color: #166534; } .chip.r { background: #fee2e2; color: #991b1b; } .chip.y { background: #fef3c7; color: #92400e; } .chip.b { background: #dbeafe; color: #1e40af; } .chip.p { background: var(--cs); color: var(--cd); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 10px; font-weight: 600; background: var(--c); color: #fff; white-space: nowrap; }
+  .btn.o { background: #fff; color: #0f172a; border: 1px solid #dfe4ec; }
+  .content { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  h1 { font-size: 24px; letter-spacing: -.01em; } .sub { color: #64748b; margin-top: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card { background: #fff; border: 1px solid #e5e9f0; border-radius: 14px; padding: 16px 18px; }
+  .kpi strong { display: block; font-size: 24px; letter-spacing: -.02em; } .kpi span { color: #64748b; font-size: 13px; }
+  .kpi em { font-style: normal; font-size: 12px; font-weight: 600; color: #16a34a; margin-left: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; min-height: 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ct { font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid #edf1f6; }
+  td { padding: 11px 10px; border-bottom: 1px solid #f1f4f8; white-space: nowrap; } td.m { color: #64748b; } td.r, th.r { text-align: right; }
+  .bar { height: 8px; border-radius: 99px; background: #eef2f7; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--c); border-radius: 99px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .col { display: flex; flex-direction: column; gap: 10px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  .kan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .kan .lane { background: #eef2f7; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .kan .lane h4 { font-size: 13px; display: flex; justify-content: space-between; }
+  .ord { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e5e9f0; display: flex; flex-direction: column; gap: 6px; }
+  .ord .t { display: flex; justify-content: space-between; font-weight: 700; } .ord .a { color: #64748b; font-size: 12.5px; }
+  .rooms { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .room { border-radius: 10px; padding: 10px 6px; text-align: center; font-weight: 700; font-size: 13px; background: #dcfce7; color: #166534; }
+  .room small { display: block; font-weight: 500; font-size: 10.5px; opacity: .8; }
+  .room.e { background: #fee2e2; color: #991b1b; } .room.f { background: #fef3c7; color: #92400e; } .room.n { background: #eef2f7; color: #64748b; }
+  .legend { display: flex; gap: 14px; color: #64748b; font-size: 12px; } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .score { font-size: 56px; font-weight: 800; letter-spacing: -.03em; line-height: 1; } .score small { font-size: 20px; color: #94a3b8; font-weight: 600; }
+  .rev { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f4f8; } .rev p { color: #334155; font-size: 13px; }
+  .src { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; flex: none; }
+  .tl { display: flex; flex-direction: column; gap: 12px; } .tl div { display: flex; gap: 12px; } .tl b { width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-top: 5px; flex: none; box-shadow: 0 0 0 4px var(--cs); }
+  /* Telefon ekranı */
+  .phone { width: 390px; height: 844px; background: #f4f6fa; display: flex; flex-direction: column; }
+  .ph-top { background: var(--c); color: #fff; padding: 52px 20px 22px; }
+  .ph-top h2 { font-size: 22px; } .ph-top p { opacity: .85; }
+  .ph-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .ph-card { background: #fff; border-radius: 18px; padding: 16px; border: 1px solid #e5e9f0; }
+  .ph-btn { height: 52px; border-radius: 14px; display: grid; place-items: center; font-weight: 700; font-size: 16px; background: var(--c); color: #fff; }
+  .ph-btn.o { background: #fff; color: #0f172a; border: 1px solid #dfe4ec; }
+  .tab { margin-top: auto; height: 78px; background: #fff; border-top: 1px solid #e5e9f0; display: grid; grid-template-columns: repeat(4, 1fr); font-size: 11px; color: #94a3b8; text-align: center; padding-top: 12px; }
+  .tab .on { color: var(--c); font-weight: 700; } .tab i { display: block; width: 22px; height: 22px; border-radius: 7px; background: currentColor; opacity: .25; margin: 0 auto 4px; } .tab .on i { opacity: 1; }
+  .big-n { font-size: 40px; font-weight: 800; letter-spacing: -.03em; }
+  .ring { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; margin: 6px auto; background: conic-gradient(var(--c) calc(var(--p) * 1%), #e8edf4 0); }
+  .ring > div { width: 120px; height: 120px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = {
+  kurye: { c: '#0ea5e9', cs: '#e0f2fe', cd: '#075985', name: 'Kurye Paneli', sub: 'Teslimat yönetimi', i: 'K', nav: ['Canlı operasyon', 'Siparişler', 'Kuryeler', 'Bölgeler', 'Raporlar', 'Ayarlar'] },
+  rfid: { c: '#7c3aed', cs: '#ede9fe', cd: '#5b21b6', name: 'ComodoRFID', sub: 'Otel envanter', i: 'R', nav: ['Genel bakış', 'Oda sayımı', 'Demirbaş & tekstil', 'Transfer & irsaliye', 'Arıza / durum', 'Etiket yazdır', 'Raporlar'] },
+  hotalyze: { c: '#e11d48', cs: '#ffe4e6', cd: '#9f1239', name: 'Hotalyze', sub: 'Online itibar', i: 'H', nav: ['İtibar özeti', 'Platformlar', 'Yorumlar', 'Dönem karşılaştırma', 'Oteller', 'Ekip & yetki'] },
+  suru: { c: '#16a34a', cs: '#dcfce7', cd: '#14532d', name: 'Sürü Yönetimi', sub: 'Çiftlik paneli', i: 'S', nav: ['Pano', 'Hayvanlar', 'Sağlık & aşı', 'Üreme', 'Süt üretimi', 'Tartım', 'Stok & depo', 'Raporlar'] },
+  hks: { c: '#ea580c', cs: '#ffedd5', cd: '#9a3412', name: 'HKS Paneli', sub: 'Hal Kayıt Sistemi', i: 'H', nav: ['Firma özeti', 'Gelen bildirimler', 'Satış & sevk', 'Künye stoku', 'Üretici & alıcılar', 'Fatura & ERP', 'Aktivite kaydı'] },
+}
+
+const line = (vals, w = 640, h = 180, c = 'var(--c)', fill = true) => {
+  const max = Math.max(...vals) * 1.1, min = Math.min(...vals) * 0.85
+  const pts = vals.map((v, i) => [i * (w / (vals.length - 1)), h - ((v - min) / (max - min)) * h])
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ')
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none">
+    ${[0.25, 0.5, 0.75].map((g) => `<line x1="0" x2="${w}" y1="${h * g}" y2="${h * g}" stroke="#eef2f7"/>`).join('')}
+    ${fill ? `<path d="${d} L ${w} ${h} L 0 ${h} Z" fill="${c}" opacity=".10"/>` : ''}
+    <path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/></svg>`
+}
+const bars = (vals, labels, h = 170) => `<div style="display:flex;align-items:flex-end;gap:10px;height:${h}px">${vals.map((v, i) => `
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+  <div style="width:100%;height:${v}%;background:var(--c);border-radius:8px 8px 4px 4px;opacity:${0.55 + (v / 100) * 0.45}"></div>
+  <span style="font-size:11px;color:#94a3b8">${labels[i]}</span></div>`).join('')}</div>`
+
+const shell = (k, active, content, top = '') => {
+  const p = P[k]
+  document.documentElement.style.setProperty('--c', p.c)
+  document.documentElement.style.setProperty('--cs', p.cs)
+  document.documentElement.style.setProperty('--cd', p.cd)
+  return `<div class="app"><aside class="side"><div class="logo"><i>${p.i}</i><div>${p.name}<small>${p.sub}</small></div></div>
+    ${p.nav.map((n, i) => `<div class="nav${i === active ? ' on' : ''}"><b></b>${n}</div>`).join('')}
+    <div class="foot"><div class="av">${k === 'hks' ? 'MK' : 'AY'}</div><div><b style="color:#fff">${k === 'hks' ? 'Merkez Komisyon' : k === 'suru' ? 'Yayla Çiftliği' : k === 'kurye' ? 'Operasyon' : 'Örnek Otel'}</b><div style="font-size:12px;color:#64748b">Yönetici</div></div></div></aside>
+    <main class="main"><div class="top"><div class="search">Ara…</div><div style="margin-left:auto" class="row">${top}</div></div><div class="content">${content}</div></main></div>`
+}
+const phone = (k, title, sub, body, tabs, on = 0) => {
+  const p = P[k]
+  document.documentElement.style.setProperty('--c', p.c)
+  document.documentElement.style.setProperty('--cs', p.cs)
+  document.documentElement.style.setProperty('--cd', p.cd)
+  return `<div class="phone"><div class="ph-top"><p style="font-size:13px">${p.name}</p><h2>${title}</h2><p>${sub}</p></div>
+    <div class="ph-body">${body}</div><div class="tab">${tabs.map((t, i) => `<div class="${i === on ? 'on' : ''}"><i></i>${t}</div>`).join('')}</div></div>`
+}
+
+const S = {
+  /* ── Kurye ── */
+  'kurye-operasyon': () => shell('kurye', 0, `
+    <div class="head"><div><h1>Canlı operasyon</h1><div class="sub">Bugün · 14:32 itibarıyla</div></div><div class="row"><span class="btn o">Bölge: Tümü</span><span class="btn">+ Yeni sipariş</span></div></div>
+    <div class="kpis">${[['148', 'Bugünkü sipariş', '+12%'], ['9 / 11', 'Aktif kurye', ''], ['24 dk', 'Ort. teslim süresi', '-3 dk'], ['%97', 'Zamanında teslim', '']].map((x) => `<div class="card kpi"><strong>${x[0]}<em>${x[2]}</em></strong><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="kan">${[['Bekleyen', 'y', [['#1042', 'Fener Mah. 1964 Sk.', '2 ürün · Kapıda kart'], ['#1043', 'Lara Cd. No:211', '1 ürün · Online ödendi'], ['#1045', 'Güzeloba Mah. 2236 Sk.', '4 ürün · Nakit']]],
+      ['Yolda', 'b', [['#1036', 'Şirinyalı Mah. 1501 Sk.', 'Kurye: Emre K. · 6 dk'], ['#1038', 'Konyaaltı Cd. No:88', 'Kurye: Burak T. · 11 dk'], ['#1039', 'Kızılarık Mah. 61 Sk.', 'Kurye: Selin D. · 4 dk']]],
+      ['Teslim edildi', 'g', [['#1031', 'Meltem Mah. 3802 Sk.', '13:58 · 21 dk'], ['#1033', 'Altındağ Mah. 145 Sk.', '14:05 · 18 dk'], ['#1034', 'Çağlayan Mah. 2052 Sk.', '14:11 · 26 dk']]]].map(([t, c, os]) => `
+      <div class="lane"><h4>${t} <span class="chip ${c}">${os.length + (t === 'Teslim edildi' ? 121 : t === 'Yolda' ? 9 : 4)}</span></h4>
+      ${os.map((o) => `<div class="ord"><div class="t"><span>${o[0]}</span><span class="chip ${c}">${t}</span></div><div>${o[1]}</div><div class="a">${o[2]}</div></div>`).join('')}</div>`).join('')}</div>`),
+  'kurye-rapor': () => shell('kurye', 4, `
+    <div class="head"><div><h1>Kurye raporları</h1><div class="sub">Son 7 gün</div></div><div class="row"><span class="btn o">Excel</span><span class="btn o">7 gün</span></div></div>
+    <div class="grid2"><div class="card"><div class="ct">Günlük teslimat <span class="chip p">+8% geçen haftaya göre</span></div>${bars([62, 70, 66, 81, 88, 100, 74], ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'], 230)}</div>
+    <div class="card"><div class="ct">Zamanında teslim</div><div class="ring" style="--p:97"><div><div class="big-n">%97</div><span style="color:#64748b">912 teslimat</span></div></div></div></div>
+    <div class="card"><table><tr><th>Kurye</th><th>Bölge</th><th class="r">Teslimat</th><th class="r">Ort. süre</th><th>Zamanında</th></tr>
+    ${[['Emre K.', 'Muratpaşa', 142, '22 dk', 98], ['Burak T.', 'Konyaaltı', 131, '25 dk', 96], ['Selin D.', 'Lara', 127, '21 dk', 99], ['Mert A.', 'Kepez', 118, '27 dk', 94]].map((r) => `<tr><td><div class="row"><div class="av">${r[0][0]}${r[0].split(' ')[1][0]}</div><b>${r[0]}</b></div></td><td class="m">${r[1]}</td><td class="r"><b>${r[2]}</b></td><td class="r">${r[3]}</td><td><div class="row"><div class="bar" style="width:160px"><i style="width:${r[4]}%"></i></div>%${r[4]}</div></td></tr>`).join('')}</table></div>`),
+  'kurye-mobil': () => phone('kurye', 'Aktif teslimat', 'Sipariş #1038 · 3 durak kaldı', `
+    <div class="ph-card"><div class="row" style="justify-content:space-between"><b>Konyaaltı Cd. No:88</b><span class="chip b">Yolda</span></div><p style="color:#64748b;margin-top:6px">Kat 3, Daire 7 · Zil: Yılmaz</p>
+    <div style="height:150px;border-radius:14px;margin-top:12px;background:linear-gradient(135deg,#e0f2fe,#f0f9ff);position:relative;overflow:hidden">
+      <svg viewBox="0 0 340 150" width="100%" height="150"><path d="M20 130 C 90 100, 120 40, 200 60 S 300 30, 320 20" stroke="#0ea5e9" stroke-width="4" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="20" cy="130" r="8" fill="#0ea5e9"/><circle cx="320" cy="20" r="10" fill="#0b1220"/></svg></div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span>Tahmini varış</span><b>11 dk</b></div></div>
+    <div class="ph-card"><div class="row" style="justify-content:space-between"><span>Ödeme</span><b>Kapıda kart · ₺640</b></div></div>
+    <div class="ph-btn">Teslim ettim</div><div class="ph-btn o">Müşteriyi ara</div>`, ['Görevler', 'Harita', 'Geçmiş', 'Profil']),
+
+  /* ── ComodoRFID ── */
+  'rfid-sayim': () => shell('rfid', 1, `
+    <div class="head"><div><h1>Oda sayımı · 2. Kat</h1><div class="sub">Bugün 09:40 · El terminali RT-02</div></div><div class="row"><span class="btn o">Kat: 2</span><span class="btn">Sayımı başlat</span></div></div>
+    <div class="kpis">${[['40', 'Sayılan oda'], ['6.214', 'Okunan etiket'], ['17', 'Eksik ürün'], ['~38 sn', 'Oda başı ort. okuma']].map((x) => `<div class="card kpi"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="card"><div class="ct">Oda durumu <div class="legend"><span><i style="background:#bbf7d0"></i>Tam</span><span><i style="background:#fecaca"></i>Eksik</span><span><i style="background:#fde68a"></i>Fazla</span><span><i style="background:#e2e8f0"></i>Sayılmadı</span></div></div>
+    <div class="rooms">${Array.from({ length: 40 }, (_, i) => { const n = 201 + i; const s = [3, 11, 17, 26, 33].includes(i) ? 'e' : [7, 21].includes(i) ? 'f' : i > 35 ? 'n' : ''; return `<div class="room ${s}">${n}<small>${s === 'e' ? (i % 2 ? '2 eksik' : '1 eksik') : s === 'f' ? '+1 havlu' : s === 'n' ? '—' : 'Tam'}</small></div>` }).join('')}</div></div>
+    <div class="card"><div class="ct">Eksik ürünler</div><table><tr><th>Oda</th><th>Ürün</th><th>EPC</th><th>Son görüldüğü yer</th><th>Durum</th></tr>
+    ${[['204', 'Banyo havlusu 70×140', 'E280 6894 0000 5021', 'Çamaşırhane · 2 gün önce', 'r'], ['212', 'Nevresim takımı çift', 'E280 6894 0000 7340', 'Oda 212 · 5 gün önce', 'r'], ['218', 'Bornoz L', 'E280 6894 0000 1187', 'Kat ofisi · 1 gün önce', 'y']].map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="mono">${r[2]}</td><td class="m">${r[3]}</td><td><span class="chip ${r[4]}">${r[4] === 'r' ? 'Eksik' : 'Araştırılıyor'}</span></td></tr>`).join('')}</table></div>`),
+  'rfid-transfer': () => shell('rfid', 3, `
+    <div class="head"><div><h1>Transfer & irsaliye</h1><div class="sub">Çamaşırhane, depo ve tedarikçi hareketleri</div></div><div class="row"><span class="btn o">Excel'e aktar</span><span class="btn">+ Yeni transfer</span></div></div>
+    <div class="grid3">${[['1.240', 'Bugün çamaşırhaneye giden'], ['1.198', 'Bugün geri dönen'], ['42', 'Dönüşü bekleyen']].map((x) => `<div class="card kpi"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="card"><table><tr><th>İrsaliye</th><th>Çıkış</th><th>Varış</th><th class="r">Adet</th><th>Tarih</th><th>Durum</th></tr>
+    ${[['IRS-2026-0912', 'Kat ofisi 2', 'Çamaşırhane', 412, '12.12 08:15', 'g', 'Teslim alındı'], ['IRS-2026-0913', 'Kat ofisi 3', 'Çamaşırhane', 388, '12.12 08:40', 'g', 'Teslim alındı'], ['IRS-2026-0914', 'Çamaşırhane', 'Ana depo', 760, '12.12 11:05', 'b', 'Yolda'], ['IRS-2026-0915', 'Ana depo', 'Kat ofisi 2', 398, '12.12 12:30', 'y', 'Hazırlanıyor'], ['IRS-2026-0916', 'Ana depo', 'Tedarikçi · Tekstil A.Ş.', 36, '12.12 13:10', 'r', 'Hasarlı iade']].map((r) => `<tr><td class="mono"><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="r"><b>${r[3]}</b></td><td class="m">${r[4]}</td><td><span class="chip ${r[5]}">${r[6]}</span></td></tr>`).join('')}</table></div>
+    <div class="card"><div class="ct">Haftalık çamaşırhane döngüsü</div>${line([980, 1120, 1060, 1240, 1190, 1310, 1240], 900, 150)}</div>`),
+  'rfid-mobil': () => phone('rfid', 'Oda 214 okunuyor', 'Hedef: 46 ürün', `
+    <div class="ph-card" style="text-align:center"><div class="ring" style="--p:96"><div><div class="big-n">44<span style="font-size:18px;color:#94a3b8">/46</span></div><span style="color:#64748b">etiket okundu</span></div></div><span class="chip y">2 ürün eksik</span></div>
+    <div class="ph-card col">${[['Banyo havlusu', '8 / 8', 'g'], ['El havlusu', '8 / 8', 'g'], ['Nevresim takımı', '1 / 2', 'r'], ['Bornoz', '1 / 2', 'r'], ['Yastık', '4 / 4', 'g']].map((r) => `<div class="row" style="justify-content:space-between"><span>${r[0]}</span><span class="chip ${r[2]}">${r[1]}</span></div>`).join('')}</div>
+    <div class="ph-btn">Sayımı kaydet</div><div class="ph-btn o">Kayıp ürünü ara (RSSI)</div>`, ['Sayım', 'Ara', 'Transfer', 'Ayarlar']),
+
+  /* ── Hotalyze ── */
+  'hotalyze-ozet': () => shell('hotalyze', 0, `
+    <div class="head"><div><h1>İtibar özeti</h1><div class="sub">Örnek Resort Hotel · Son 90 gün</div></div><div class="row"><span class="btn o">Otel: Örnek Resort</span><span class="btn o">90 gün</span></div></div>
+    <div class="grid2"><div class="card"><div class="ct">Platform puanları <span class="chip p">Ortak 10'luk ölçek</span></div>
+      <div class="col" style="gap:13px">${[['Google', 9.0, '#4285f4', 'G'], ['Tripadvisor', 8.8, '#00af87', 'T'], ['HolidayCheck', 8.6, '#0e4a95', 'H'], ['Expedia', 8.4, '#1f2b6c', 'E'], ['Agoda', 8.7, '#e4405f', 'A'], ['OtelPuan', 8.9, '#f97316', 'O'], ['TopHotels', 8.2, '#0891b2', 'T'], ['Zoover', 8.5, '#22c55e', 'Z'], ['Check24', 8.3, '#0b4ea2', 'C']].map((r) => `<div class="row"><div class="src" style="background:${r[2]}">${r[3]}</div><span style="width:110px;font-weight:600">${r[0]}</span><div class="bar" style="flex:1"><i style="width:${r[1] * 10}%"></i></div><b style="width:34px;text-align:right">${r[1].toFixed(1)}</b></div>`).join('')}</div></div>
+    <div class="col" style="gap:16px"><div class="card" style="text-align:center"><div class="sub">Konsolide puan</div><div class="score">8,7<small>/10</small></div><span class="chip g" style="margin-top:8px">+0,3 önceki döneme göre</span></div>
+      <div class="card"><div class="ct">Duygu dağılımı</div><div class="ring" style="--p:78;background:conic-gradient(#16a34a 0 78%, #f59e0b 0 91%, #e11d48 0)"><div><div class="big-n" style="font-size:30px">1.284</div><span style="color:#64748b">yorum</span></div></div>
+      <div class="legend" style="justify-content:center"><span><i style="background:#16a34a"></i>Olumlu %78</span><span><i style="background:#f59e0b"></i>Nötr %13</span><span><i style="background:#e11d48"></i>Olumsuz %9</span></div></div></div></div>`),
+  'hotalyze-yorum': () => shell('hotalyze', 2, `
+    <div class="head"><div><h1>Yorum takibi</h1><div class="sub">Tüm platformlar · en yeni</div></div><div class="row"><span class="chip">Tümü</span><span class="chip g">Olumlu</span><span class="chip y">Nötr</span><span class="chip r">Olumsuz</span></div></div>
+    <div class="grid2"><div class="card">${[['#4285f4', 'G', 'Google', '5/5 → 10,0', 'g', 'Olumlu', 'Personel çok ilgiliydi, havuz ve plaj tertemiz. Çocuk kulübü harika.'], ['#00af87', 'T', 'Tripadvisor', '4/5 → 8,0', 'g', 'Olumlu', 'Yemekler çeşitli ve lezzetli; akşam animasyonu biraz gürültülü.'], ['#0e4a95', 'H', 'HolidayCheck', '4,0/6 → 6,7', 'y', 'Nötr', 'Oda geniş ama klima gürültülüydü, resepsiyon hızlıca ilgilendi.'], ['#e4405f', 'A', 'Agoda', '4,8/10 → 4,8', 'r', 'Olumsuz', 'Check-in uzun sürdü, odamız 2 saat geç hazırlandı.'], ['#f97316', 'O', 'OtelPuan', '9,4/10 → 9,4', 'g', 'Olumlu', 'Spa ve masaj hizmeti mükemmeldi, tekrar geleceğiz.']].map((r) => `
+      <div class="rev"><div class="src" style="background:${r[0]}">${r[1]}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b>${r[2]} · <span style="color:#64748b;font-weight:500">${r[3]}</span></b><span class="chip ${r[4]}">${r[5]}</span></div><p>${r[6]}</p></div></div>`).join('')}</div>
+    <div class="col" style="gap:16px"><div class="card"><div class="ct">En çok geçen konular</div><div class="col">${[['Temizlik', 92, 'g'], ['Personel', 89, 'g'], ['Yemek', 81, 'g'], ['Check-in', 54, 'y'], ['Gürültü', 41, 'r']].map((r) => `<div><div class="row" style="justify-content:space-between"><span>${r[0]}</span><span class="chip ${r[2]}">%${r[1]} olumlu</span></div><div class="bar" style="margin-top:6px"><i style="width:${r[1]}%"></i></div></div>`).join('')}</div></div>
+    <div class="card"><div class="ct">Bu hafta</div><div class="row" style="justify-content:space-between"><span>Yeni yorum</span><b>86</b></div><div class="row" style="justify-content:space-between;margin-top:8px"><span>Olumsuz</span><b style="color:#e11d48">7</b></div></div></div></div>`),
+  'hotalyze-donem': () => shell('hotalyze', 3, `
+    <div class="head"><div><h1>Dönem karşılaştırma</h1><div class="sub">Haziran–Ağustos 2026 · Haziran–Ağustos 2025</div></div><span class="btn o">Dönem seç</span></div>
+    <div class="kpis">${[['8,7', 'Konsolide puan', '+0,3'], ['1.284', 'Yorum sayısı', '+18%'], ['%78', 'Olumlu oran', '+4 puan'], ['%9', 'Olumsuz oran', '-2 puan']].map((x) => `<div class="card kpi"><strong>${x[0]}<em>${x[2]}</em></strong><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="card"><div class="ct">Aylık konsolide puan <div class="legend"><span><i style="background:var(--c)"></i>2026</span><span><i style="background:#94a3b8"></i>2025</span></div></div>
+    <div style="position:relative">${line([8.3, 8.4, 8.6, 8.5, 8.7, 8.9, 8.8, 8.7], 1100, 260)}<div style="position:absolute;inset:0">${line([8.1, 8.2, 8.3, 8.2, 8.4, 8.5, 8.4, 8.3], 1100, 260, '#94a3b8', false)}</div></div></div>`),
+
+  /* ── Sürü ── */
+  'suru-hayvan': () => shell('suru', 1, `
+    <div class="head"><div><h1>TR 07 1234 5678 · "Sarıkız"</h1><div class="sub">Holstein · Dişi · 4 yaş 2 ay · Grup: Sağmal-A</div></div><div class="row"><span class="btn o">RFID ile bul</span><span class="btn">+ Kayıt ekle</span></div></div>
+    <div class="kpis">${[['32,4 lt', 'Günlük süt (7 gün ort.)', '+1,2'], ['612 kg', 'Son tartım', '+8 kg'], ['Gebe · 4. ay', 'Üreme durumu', ''], ['3 gün', 'Sonraki aşıya', '']].map((x) => `<div class="card kpi"><strong>${x[0]}<em>${x[2]}</em></strong><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="grid2"><div class="card"><div class="ct">Günlük süt verimi (lt) <span class="chip p">Son 30 gün</span></div>${line([28, 29, 30, 29.5, 31, 30.5, 31.2, 32, 31.6, 32.4, 33, 32.1, 32.8, 33.4, 32.9, 33.1, 32.4, 32.8, 33.6, 33, 32.2, 32.9, 33.5, 32.7, 32.4, 33.1, 32.6, 32.2, 32.9, 32.4], 820, 230)}</div>
+    <div class="card"><div class="ct">Geçmiş</div><div class="tl">${[['10.12', 'Tartım: 612 kg (kantar istasyonu)'], ['02.12', 'Gebelik kontrolü: pozitif'], ['18.11', 'Şap aşısı yapıldı'], ['04.08', 'Suni tohumlama · Boğa: HO-221'], ['21.07', 'Mastitis tedavisi tamamlandı']].map((r) => `<div><b></b><div><span style="color:#64748b;font-size:12px">${r[0]}</span><div>${r[1]}</div></div></div>`).join('')}</div></div></div>`),
+  'suru-pano': () => shell('suru', 0, `
+    <div class="head"><div><h1>Çiftlik panosu</h1><div class="sub">Yayla Çiftliği · 12 Aralık</div></div><span class="btn">+ Toplu işlem</span></div>
+    <div class="kpis">${[['486', 'Toplam hayvan'], ['212', 'Sağmal inek'], ['6.870 lt', 'Dünkü süt'], ['14', 'Bugünkü uyarı']].map((x) => `<div class="card kpi"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="grid2"><div class="card"><div class="ct">Haftalık süt üretimi (lt)</div>${bars([82, 85, 88, 84, 91, 95, 100], ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'], 250)}</div>
+    <div class="card"><div class="ct">Uyarılar <span class="chip r">14</span></div><div class="col">${[['r', 'Aşı', '23 hayvanın şap aşısı 3 gün içinde'], ['y', 'Üreme', '6 hayvan gebelik kontrolü bekliyor'], ['y', 'Doğum', '4 hayvanın tahmini doğumu bu hafta'], ['b', 'Stok', 'Buzağı maması kritik seviyede'], ['r', 'Sağlık', '2 hayvanda süt veriminde %15 düşüş']].map((r) => `<div class="row" style="align-items:flex-start"><span class="chip ${r[0]}">${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div></div></div>`),
+  'suru-mobil': () => phone('suru', 'Küpe okundu', 'TR 07 1234 5678 · Sarıkız', `
+    <div class="ph-card"><div class="row" style="justify-content:space-between"><b>Holstein · 4 yaş</b><span class="chip g">Gebe · 4. ay</span></div>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><span style="color:#64748b">Grup</span><b>Sağmal-A</b></div><div class="row" style="justify-content:space-between;margin-top:6px"><span style="color:#64748b">Son tartım</span><b>612 kg</b></div><div class="row" style="justify-content:space-between;margin-top:6px"><span style="color:#64748b">Süt (7 gün)</span><b>32,4 lt</b></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${['Aşı ekle', 'Tartım', 'Tohumlama', 'Tedavi'].map((t, i) => `<div class="ph-btn ${i ? 'o' : ''}" style="height:64px">${t}</div>`).join('')}</div>
+    <div class="ph-card"><b>Yaklaşan</b><div class="row" style="justify-content:space-between;margin-top:8px"><span>Şap aşısı</span><span class="chip y">3 gün</span></div></div>`, ['Okut', 'Hayvanlar', 'Uyarılar', 'Profil']),
+
+  /* ── HKS ── */
+  'hks-satis': () => shell('hks', 2, `
+    <div class="head"><div><h1>Satış & sevk bildirimi</h1><div class="sub">Sepet · 4 kalem · Alıcı: Akdeniz Market Ltd.</div></div><div class="row"><span class="btn o">Excel şablonu yükle</span><span class="btn">HKS'ye bildir</span></div></div>
+    <div class="grid2"><div class="card"><table><tr><th>Künye no</th><th>Ürün</th><th>Üretici</th><th class="r">Miktar</th><th class="r">Birim fiyat</th><th class="r">Tutar</th></tr>
+    ${[['1234567890123', 'Domates (sırık)', 'Kumluca · A. Yılmaz', '1.200 kg', '₺18,50', '₺22.200'], ['1234567890456', 'Biber (sivri)', 'Demre · M. Kaya', '450 kg', '₺34,00', '₺15.300'], ['1234567890789', 'Patlıcan', 'Kumluca · S. Demir', '600 kg', '₺21,00', '₺12.600'], ['1234567891012', 'Salatalık', 'Kaş · H. Arslan', '800 kg', '₺16,00', '₺12.800']].map((r) => `<tr><td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td class="m">${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td><td class="r"><b>${r[5]}</b></td></tr>`).join('')}
+    <tr><td colspan="5" class="r" style="border:0"><b>Toplam</b></td><td class="r" style="border:0"><b style="font-size:18px">₺62.900</b></td></tr></table></div>
+    <div class="col" style="gap:16px"><div class="card"><div class="ct">Bildirim durumu</div><div class="col">${[['g', 'Künye stok kontrolü', 'Uygun'], ['g', 'Alıcı sicil kontrolü', 'Kayıtlı'], ['y', 'HKS gönderimi', 'Hazır'], ['', 'e-İrsaliye', 'Bildirim sonrası']].map((r) => `<div class="row" style="justify-content:space-between"><span>${r[1]}</span><span class="chip ${r[0]}">${r[2]}</span></div>`).join('')}</div></div>
+    <div class="card"><div class="ct">ERP aktarımı</div><div class="row" style="gap:8px">${['Logo', 'Netsis', 'Mikro'].map((x, i) => `<span class="chip ${i ? '' : 'p'}">${x}</span>`).join('')}</div><p class="sub" style="margin-top:10px">Fatura, bildirimden sonra Logo'ya otomatik aktarılır.</p></div></div></div>`),
+  'hks-stok': () => shell('hks', 3, `
+    <div class="head"><div><h1>Künye bazlı stok</h1><div class="sub">Gelen bildirimlerden otomatik</div></div><div class="row"><span class="btn o">Excel</span><span class="btn o">Ürün: Tümü</span></div></div>
+    <div class="kpis">${[['128', 'Açık künye'], ['42,6 ton', 'Toplam stok'], ['9', 'Bugün kapanan'], ['3', 'Süresi yaklaşan']].map((x) => `<div class="card kpi"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="card"><table><tr><th>Künye no</th><th>Ürün</th><th>Üretici</th><th>Giriş</th><th class="r">Gelen</th><th class="r">Satılan</th><th>Kalan</th></tr>
+    ${[['1234567890123', 'Domates', 'A. Yılmaz', '11.12', 5000, 3800], ['1234567890456', 'Biber', 'M. Kaya', '11.12', 1800, 1350], ['1234567890789', 'Patlıcan', 'S. Demir', '10.12', 2400, 1800], ['1234567891012', 'Salatalık', 'H. Arslan', '10.12', 3000, 2900], ['1234567891345', 'Kabak', 'E. Çelik', '09.12', 1500, 600]].map((r) => { const k = r[4] - r[5]; const p = Math.round((k / r[4]) * 100); return `<tr><td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td class="m">${r[2]}</td><td class="m">${r[3]}</td><td class="r">${r[4].toLocaleString('tr-TR')} kg</td><td class="r">${r[5].toLocaleString('tr-TR')} kg</td><td><div class="row"><div class="bar" style="width:140px"><i style="width:${p}%"></i></div><b>${k.toLocaleString('tr-TR')} kg</b></div></td></tr>` }).join('')}</table></div>`),
+  'hks-gelen': () => shell('hks', 1, `
+    <div class="head"><div><h1>Gelen bildirimler</h1><div class="sub">Size yapılan HKS bildirimleri</div></div><div class="row"><span class="chip">Bugün</span><span class="chip p">Bu hafta</span></div></div>
+    <div class="grid2"><div class="card"><table><tr><th>Tarih</th><th>Bildiren</th><th>Ürün</th><th class="r">Miktar</th><th>Durum</th></tr>
+    ${[['12.12 07:42', 'A. Yılmaz (Üretici)', 'Domates', '5.000 kg', 'g', 'Stoğa alındı'], ['12.12 07:15', 'M. Kaya (Üretici)', 'Biber', '1.800 kg', 'g', 'Stoğa alındı'], ['12.12 06:58', 'Kumluca Koop.', 'Patlıcan', '2.400 kg', 'y', 'Kontrol bekliyor'], ['11.12 18:20', 'H. Arslan (Üretici)', 'Salatalık', '3.000 kg', 'g', 'Stoğa alındı'], ['11.12 17:05', 'E. Çelik (Üretici)', 'Kabak', '1.500 kg', 'r', 'Miktar farkı']].map((r) => `<tr><td class="m">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="r">${r[3]}</td><td><span class="chip ${r[4]}">${r[5]}</span></td></tr>`).join('')}</table></div>
+    <div class="card"><div class="ct">Haftalık giriş (ton)</div>${bars([58, 64, 72, 69, 80, 100, 44], ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'], 260)}</div></div>`),
+}
+const id = location.hash.slice(1) || 'kurye-operasyon'
+document.getElementById('root').innerHTML = S[id]()
+</script>
+</body>
+</html>
