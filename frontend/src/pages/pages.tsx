@@ -11,42 +11,10 @@ import { asset, Breadcrumb, CtaBand, Faq, ProductCard, Screen, ProjectCard, Serv
 /* ───────────── Kaydırma yardımcıları ───────────── */
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Sayfa kaydırıldıkça öğeye 0→1 arası bir CSS değişkeni yazar (ekran yüksekliğinin `range` katı boyunca) */
-function useScrollVar(ref: RefObject<HTMLElement | null>, name: string, range: number) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el || reduceMotion()) return
-    let raf = 0
-    const on = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => el.style.setProperty(name, String(Math.min(window.scrollY / (window.innerHeight * range), 1))))
-    }
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
-  }, [ref, name, range])
-}
-
-/**
- * Kaydırmalı hizmet anlatımı (sticky scrollytelling): soldaki adımlar kaydırıldıkça sırayla öne çıkar,
- * sağdaki sabit görsel aktif hizmete geçer. Mobilde her adım kendi görseliyle alt alta akar.
- */
+/** "Tek ekip, altı uzmanlık": altı hizmet yan yana kartlarda (masaüstü 3, tablet 2, mobil 1 sütun) */
 function ServiceStory() {
-  const [active, setActive] = useState(0)
-  const ref = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const root = ref.current
-    if (!root) return
-    const steps = Array.from(root.querySelectorAll<HTMLElement>('.story-step'))
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
-      { rootMargin: '-48% 0px -48% 0px' },
-    )
-    steps.forEach((s) => io.observe(s))
-    return () => io.disconnect()
-  }, [])
   return (
-    <section className="story" ref={ref} aria-labelledby="story-title">
+    <section className="story" aria-labelledby="story-title">
       <div className="container">
         <div className="section-head row">
           <div>
@@ -55,47 +23,108 @@ function ServiceStory() {
           </div>
           <Link to="/hizmetler" className="link-arrow">Tüm hizmetler <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
-        <div className="story-grid">
-          <div className="story-steps">
-            {services.map((s, i) => (
-              <article key={s.slug} data-i={i} className={`story-step${i === active ? ' is-active' : ''}`}>
-                <img className="story-inline" src={asset(`img/${s.image}`)} alt="" width="1400" height="933" loading="lazy" />
-                <div className="story-head">
-                  <span className="story-icon"><ServiceIcon name={s.icon} size={22} /></span>
-                  <span className="story-no">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</span>
-                </div>
+        <div className="team-grid">
+          {services.map((s, i) => (
+            <Link key={s.slug} to={`/hizmetler/${s.slug}`} className="team-card reveal">
+              <div className="team-media">
+                <img src={asset(`img/${s.image}`)} alt="" width="1400" height="933" loading="lazy" />
+                <span className="team-icon"><ServiceIcon name={s.icon} size={22} /></span>
+                <span className="team-no">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="team-body">
                 <h3>{s.title}</h3>
                 <p>{s.short}</p>
-                <ul>{s.highlights.slice(0, 3).map((h) => <li key={h.label}><strong>{h.value}</strong> {h.label}</li>)}</ul>
-                <Link to={`/hizmetler/${s.slug}`} className="link-arrow">{s.title} hizmetini incele <ArrowRight size={16} aria-hidden="true" /></Link>
-              </article>
-            ))}
-          </div>
-          <div className="story-sticky" aria-hidden="true">
-            <div className="story-frame">
-              {services.map((s, i) => (
-                <img key={s.slug} src={asset(`img/${s.image}`)} alt="" width="1400" height="933" loading={i ? 'lazy' : 'eager'} className={i === active ? 'is-active' : ''} />
-              ))}
-              <div className="story-caption">
-                <span className="story-icon"><ServiceIcon name={services[active].icon} size={20} /></span>
-                <strong>{services[active].title}</strong>
+                <ul>{s.highlights.slice(0, 3).map((h) => <li key={h.label}><strong>{h.value}</strong><span>{h.label}</span></li>)}</ul>
+                <span className="svc-more">İncele <ArrowRight size={16} aria-hidden="true" /></span>
               </div>
-              <div className="story-dots">{services.map((s, i) => <i key={s.slug} className={i === active ? 'on' : i < active ? 'done' : ''} />)}</div>
-            </div>
-          </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
+/* ── Hero ürün vitrini: fare hero üzerinde soldan sağa gezdikçe ürünler arasında geçilir ── */
+const deck = [
+  { slug: 'randevunhazir', shot: 'rh-takvim.webp' },
+  { slug: 'hotalyze', shot: 'hotalyze-ozet.webp' },
+  { slug: 'comodorfid', shot: 'rfid-sayim.webp' },
+  { slug: 'suru-yonetim-sistemi', shot: 'suru-pano.webp' },
+  { slug: 'kurye-yonetim-sistemi', shot: 'kurye-operasyon.webp' },
+  { slug: 'hks-paneli', shot: 'hks-satis.webp' },
+].map((d) => ({ ...d, p: products.find((x) => x.slug === d.slug)! }))
+
+/** Ortadan uzaklığa (d) göre kartın 3B konumu: ortadaki önde, komşular yanlara yatık ve geride */
+const deckStyle = (d: number) => {
+  const a = Math.abs(d)
+  const sign = Math.sign(d)
+  const x = [0, 30, 50, 62][Math.min(a, 3)] * sign
+  const z = [0, -180, -340, -460][Math.min(a, 3)]
+  const ry = [0, 26, 36, 40][Math.min(a, 3)] * -sign
+  return {
+    transform: `translateX(${x}%) translateZ(${z}px) rotateY(${ry}deg)`,
+    opacity: [1, 0.55, 0.22, 0][Math.min(a, 3)],
+    zIndex: 10 - a,
+  }
+}
+
+function HeroDeck({ zone }: { zone: RefObject<HTMLElement | null> }) {
+  const [active, setActive] = useState(0)
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const lastMove = useRef(0)
+  useEffect(() => {
+    const el = zone.current
+    if (!el) return
+    const reduce = reduceMotion()
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      const r = el.getBoundingClientRect()
+      const fx = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 0.9999)
+      const fy = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1)
+      lastMove.current = Date.now()
+      setActive(Math.floor(fx * deck.length))
+      if (!reduce) setTilt({ x: (fy - 0.5) * -6, y: (fx - 0.5) * 8 })
+    }
+    el.addEventListener('pointermove', onMove)
+    // Fare yokken (dokunmatik ekran ya da fare hero dışında) ürünler kendiliğinden döner
+    const t = reduce ? 0 : window.setInterval(() => {
+      if (Date.now() - lastMove.current > 4000) setActive((x) => (x + 1) % deck.length)
+    }, 3200)
+    return () => { el.removeEventListener('pointermove', onMove); window.clearInterval(t) }
+  }, [zone])
+  const cur = deck[active].p
+  return (
+    <div className="hero-visual hero-deck">
+      <div className="deck-stage" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
+        {deck.map((d, i) => (
+          <div key={d.slug} className="deck-card" style={deckStyle(i - active)} aria-hidden={i !== active}>
+            <Screen shot={{ image: d.shot, title: d.p.name, text: '', points: [] }} product={d.p.name} eager={i < 2} />
+          </div>
+        ))}
+      </div>
+      <div className="deck-caption" aria-live="polite">
+        <span className="deck-tag">{cur.tag}</span>
+        <Link to={`/urunler/${cur.slug}`} className="deck-name">{cur.name} <ArrowRight size={18} aria-hidden="true" /></Link>
+      </div>
+      <nav className="deck-tabs" aria-label="Ürünlerimiz">
+        {deck.map((d, i) => (
+          <Link key={d.slug} to={`/urunler/${d.slug}`} className={i === active ? 'on' : ''} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+            {d.p.name}
+          </Link>
+        ))}
+      </nav>
+      <p className="deck-hint" aria-hidden="true">Fareyi sağa sola gezdirin, ürünler arasında geçin</p>
+    </div>
+  )
+}
+
 /* ───────────── Ana sayfa ───────────── */
 export function Home() {
-  const stackRef = useRef<HTMLDivElement>(null)
-  useScrollVar(stackRef, '--sp', 0.6)
+  const heroRef = useRef<HTMLElement>(null)
   return (
     <>
-      <section className="hero">
+      <section className="hero" ref={heroRef}>
         <div className="hero-bg" aria-hidden="true"><i className="aurora a1" /><i className="aurora a2" /><i className="aurora a3" /></div>
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -114,20 +143,7 @@ export function Home() {
               <li><Check size={18} aria-hidden="true" />Şifreler ve dokümanlar sizde</li>
             </ul>
           </div>
-          <div className="hero-visual hero-stack" ref={stackRef}>
-            <div className="stack-layer l3"><Screen shot={{ image: 'hotalyze-ozet.webp', title: 'İtibar özeti', text: '', points: [] }} product="Hotalyze" eager /></div>
-            <div className="stack-layer l2"><Screen shot={{ image: 'rfid-sayim.webp', title: 'Oda sayımı', text: '', points: [] }} product="ComodoRFID" eager /></div>
-            <div className="stack-layer l1"><Screen shot={{ image: 'rh-takvim.webp', title: 'Randevu takvimi', text: '', points: [] }} product="RandevunHazır" eager /></div>
-            <div className="stack-layer l0"><Screen shot={{ image: 'rh-mobil.webp', title: 'Online randevu', text: '', points: [], phone: true }} product="RandevunHazır" eager /></div>
-            <div className="glass-card glass-a">
-              <ShieldCheck size={22} aria-hidden="true" />
-              <div><strong>7/24</strong><span>izleme ve destek</span></div>
-            </div>
-            <div className="glass-card glass-b">
-              <Star size={22} aria-hidden="true" />
-              <div><strong>200+</strong><span>tamamlanan proje</span></div>
-            </div>
-          </div>
+          <HeroDeck zone={heroRef} />
         </div>
         <nav className="container hero-services" aria-label="Hizmetlere hızlı erişim">
           {services.map((sv) => (
