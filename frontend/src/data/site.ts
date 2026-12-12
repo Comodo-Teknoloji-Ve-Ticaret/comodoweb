@@ -9,7 +9,7 @@ export const company = {
   phone: '0507 850 52 87',
   phoneHref: 'tel:+905078505287',
   whatsapp: '905078505287',
-  email: 'comodoteknoloji@gmail.com',
+  email: 'comodo.ltd.sti@gmail.com',
   address: 'Kızılsaray, Şarampol Cd. Burak Apt., 07000 Muratpaşa / Antalya',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Comodo+Teknoloji+Muratpa%C5%9Fa+Antalya',
   hours: 'Pzt–Cmt 09:00–18:00 · 7/24 acil destek',
