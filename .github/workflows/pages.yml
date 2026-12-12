@@ -1,4 +1,4 @@
-# Demo'yu GitHub Pages'e yayınlar: https://comodo-teknoloji-ve-ticaret.github.io/ComodoWeb/
+# Demo'yu GitHub Pages'e yayınlar: https://comodo-teknoloji-ve-ticaret.github.io/comodoweb/
 # (Asıl yayın comodoteknoloji.com — kök adreste BASE olmadan derlenir.)
 name: Demo'yu GitHub Pages'e yayınla
 on:
@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          BASE: /ComodoWeb/
+          BASE: /comodoweb/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
