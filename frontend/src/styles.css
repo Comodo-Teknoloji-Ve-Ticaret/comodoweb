@@ -173,7 +173,7 @@ button { font: inherit; cursor: pointer; }
 .hero-points li { display: inline-flex; align-items: center; gap: 8px; }
 .hero-points svg { color: #34d399; }
 .hero-visual { position: relative; height: clamp(420px, 40vw, 560px); }
-/* Ürün vitrini: ortadaki ekran önde, komşular yanlara yatık (coverflow); fare hero'da gezdikçe değişir */
+/* Ürün vitrini: ortadaki ekran önde, komşular yanlara yatık (coverflow); 2,5 sn'de bir sıradakine geçer */
 .hero-deck { display: flex; flex-direction: column; justify-content: center; height: auto; min-height: clamp(440px, 40vw, 560px);
   /* Yan kartlar soldaki metin sütununa taşmasın: sadece sol kenarı kırp */
   clip-path: inset(-60px -100vw -60px -8px); }
@@ -188,8 +188,6 @@ button { font: inherit; cursor: pointer; }
 .deck-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
 .deck-tabs a { padding: 7px 12px; border-radius: 999px; font: 600 .8rem var(--font-head); color: #94a3b8; border: 1px solid rgb(255 255 255 / .1); background: rgb(255 255 255 / .03); transition: color .2s, background-color .2s, border-color .2s; }
 .deck-tabs a:hover, .deck-tabs a.on { color: #0b1220; background: var(--accent); border-color: var(--accent); }
-.deck-hint { margin-top: 14px; text-align: center; font: 600 .72rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: #475569; }
-@media (hover: none) { .deck-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .deck-card, .deck-stage { transition: none; } }
 .glass-card {
   position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; pointer-events: none;

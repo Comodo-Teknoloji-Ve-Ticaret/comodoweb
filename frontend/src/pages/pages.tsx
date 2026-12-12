@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowRight, ExternalLink, Check, ShieldCheck, FileText, Clock4, KeyRound, Phone, Mail, MapPin, Clock, Star, Users, Zap, Building2,
@@ -7,9 +7,6 @@ import {
   company, services, products, projects, brands, process, homeFaqs, stats, waLink,
 } from '../data/site'
 import { asset, Breadcrumb, CtaBand, Faq, ProductCard, Screen, ProjectCard, ServiceCard, ServiceIcon, WhatsAppIcon } from '../components/ui'
-
-/* ───────────── Kaydırma yardımcıları ───────────── */
-const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** "Tek ekip, altı uzmanlık": altı hizmet yan yana kartlarda (masaüstü 3, tablet 2, mobil 1 sütun) */
 function ServiceStory() {
@@ -45,7 +42,7 @@ function ServiceStory() {
   )
 }
 
-/* ── Hero ürün vitrini: fare hero üzerinde soldan sağa gezdikçe ürünler arasında geçilir ── */
+/* ── Hero ürün vitrini: ürünler sırayla, kendiliğinden öne gelir ── */
 const deck = [
   { slug: 'randevunhazir', shot: 'rh-takvim.webp' },
   { slug: 'hotalyze', shot: 'hotalyze-ozet.webp' },
@@ -69,34 +66,17 @@ const deckStyle = (d: number) => {
   }
 }
 
-function HeroDeck({ zone }: { zone: RefObject<HTMLElement | null> }) {
+/** Ürünler 2,5 saniyede bir sırayla öne gelir; fare hareketi vitrini etkilemez */
+function HeroDeck() {
   const [active, setActive] = useState(0)
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const lastMove = useRef(0)
   useEffect(() => {
-    const el = zone.current
-    if (!el) return
-    const reduce = reduceMotion()
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
-      const r = el.getBoundingClientRect()
-      const fx = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 0.9999)
-      const fy = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1)
-      lastMove.current = Date.now()
-      setActive(Math.floor(fx * deck.length))
-      if (!reduce) setTilt({ x: (fy - 0.5) * -6, y: (fx - 0.5) * 8 })
-    }
-    el.addEventListener('pointermove', onMove)
-    // Fare yokken (dokunmatik ekran ya da fare hero dışında) ürünler kendiliğinden döner
-    const t = reduce ? 0 : window.setInterval(() => {
-      if (Date.now() - lastMove.current > 4000) setActive((x) => (x + 1) % deck.length)
-    }, 3200)
-    return () => { el.removeEventListener('pointermove', onMove); window.clearInterval(t) }
-  }, [zone])
+    const t = window.setInterval(() => setActive((x) => (x + 1) % deck.length), 2500)
+    return () => window.clearInterval(t)
+  }, [])
   const cur = deck[active].p
   return (
     <div className="hero-visual hero-deck">
-      <div className="deck-stage" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
+      <div className="deck-stage">
         {deck.map((d, i) => (
           <div key={d.slug} className="deck-card" style={deckStyle(i - active)} aria-hidden={i !== active}>
             <Screen shot={{ image: d.shot, title: d.p.name, text: '', points: [] }} product={d.p.name} eager={i < 2} />
@@ -109,22 +89,20 @@ function HeroDeck({ zone }: { zone: RefObject<HTMLElement | null> }) {
       </div>
       <nav className="deck-tabs" aria-label="Ürünlerimiz">
         {deck.map((d, i) => (
-          <Link key={d.slug} to={`/urunler/${d.slug}`} className={i === active ? 'on' : ''} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+          <Link key={d.slug} to={`/urunler/${d.slug}`} className={i === active ? 'on' : ''}>
             {d.p.name}
           </Link>
         ))}
       </nav>
-      <p className="deck-hint" aria-hidden="true">Fareyi sağa sola gezdirin, ürünler arasında geçin</p>
     </div>
   )
 }
 
 /* ───────────── Ana sayfa ───────────── */
 export function Home() {
-  const heroRef = useRef<HTMLElement>(null)
   return (
     <>
-      <section className="hero" ref={heroRef}>
+      <section className="hero">
         <div className="hero-bg" aria-hidden="true"><i className="aurora a1" /><i className="aurora a2" /><i className="aurora a3" /></div>
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -143,7 +121,7 @@ export function Home() {
               <li><Check size={18} aria-hidden="true" />Şifreler ve dokümanlar sizde</li>
             </ul>
           </div>
-          <HeroDeck zone={heroRef} />
+          <HeroDeck />
         </div>
         <nav className="container hero-services" aria-label="Hizmetlere hızlı erişim">
           {services.map((sv) => (
